@@ -1,0 +1,23 @@
+{
+  "config_name": "scene_observer_batch_eval_v1",
+  "vlm_backend": "pasaana",
+  "ollama_endpoint_env": "SO101_VLM_ENDPOINT",
+  "vlm_model_env": "SO101_VLM_MODEL",
+  "default_ollama_endpoint": "http://localhost:11434/api/chat",
+  "default_vlm_model": "llava:latest",
+  "notes": "batch eval は VLM scene observer の認識安定性を確認するためのテンプレートです。実行前に sample ごとの image_path を保存済み画像へ差し替えてください。",
+  "samples": [
+    {
+      "sample_id": "pen_overhead_001",
+      "task_instruction": "Grasp the pen.",
+      "target_name": "pen",
+      "image_path": "results/so101_lab/vlm/scene_images/pen_overhead_20260622_143415.png"
+    },
+    {
+      "sample_id": "white_box_overhead_001",
+      "task_instruction": "Grasp the white box.",
+      "target_name": "white_box",
+      "image_path": "results/so101_lab/vlm/scene_images/white_box_overhead_001.png"
+    }
+  ]
+}

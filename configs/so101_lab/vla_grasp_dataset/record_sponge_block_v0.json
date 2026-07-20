@@ -1,0 +1,59 @@
+{
+  "config_name": "record_sponge_block_v0",
+  "task": "pick up the sponge block",
+  "dataset_root": "results/lerobot_datasets/so101-sponge-block-smolvla-grasp-v1",
+  "dataset_repo_id": "k-uryu/so101-sponge-block-smolvla-grasp-v1",
+  "fps": 10,
+  "max_episodes": 5,
+  "episode_time_s": 12,
+  "use_videos": true,
+  "dry_run": true,
+  "schema_check_only": true,
+  "robot": {
+    "type": "so101_follower",
+    "port": "/dev/cu.usbmodem5C4C1285061",
+    "id": "so101_follower",
+    "skip_motor_check": true,
+    "disable_torque_on_disconnect": true,
+    "use_degrees": true,
+    "cameras": {
+      "side": {
+        "type": "opencv",
+        "index_or_path": 1,
+        "width": 640,
+        "height": 480,
+        "fps": 30,
+        "warmup_s": 3.0
+      },
+      "wrist": {
+        "type": "opencv",
+        "index_or_path": 0,
+        "width": 640,
+        "height": 480,
+        "fps": 5,
+        "warmup_s": 8.0
+      },
+      "overhead": {
+        "type": "opencv",
+        "index_or_path": 2,
+        "width": 640,
+        "height": 480,
+        "fps": 30,
+        "warmup_s": 8.0
+      }
+    }
+  },
+  "teleop": {
+    "type": "so101_leader",
+    "port": "/dev/cu.usbmodem5C4C1270081",
+    "id": "so101_leader",
+    "use_degrees": true
+  },
+  "notes": [
+    "v0 is schema-first and safe by default.",
+    "Recording keeps semantic camera keys side, wrist, and overhead.",
+    "Connect cameras in wrist, side, overhead order to prioritize wrist initialization.",
+    "Use only camera indices 0, 1, and 2. Ignore the Mac built-in camera at index 3.",
+    "For later SmolVLA compatibility, map overhead -> camera1, side -> camera2, wrist -> camera3 in preprocessing or async inference rather than during recording."
+  ]
+}

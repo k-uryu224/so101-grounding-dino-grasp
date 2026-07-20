@@ -1,0 +1,41 @@
+{
+  "config_name": "act_object_target_grasp_v1_10demo_200step_safety_rollout",
+  "checkpoint_path": "results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000200/pretrained_model",
+  "policy": {
+    "type": "act",
+    "input_features": [
+      "observation.state",
+      "observation.environment_state"
+    ],
+    "output_features": [
+      "action"
+    ]
+  },
+  "robot": {
+    "type": "so101_follower",
+    "port": "/dev/tty.usbmodem5C4C1285061",
+    "skip_motor_check": true,
+    "disable_torque_on_disconnect": false
+  },
+  "rollout": {
+    "strategy": {
+      "type": "sentry"
+    },
+    "dataset": {
+      "repo_id": "rollout_so101_object_target_grasp_v1_10demo_act_200step_safety",
+      "root": "results/so101_lab/rollouts/rollout_so101_object_target_grasp_v1_10demo_act_200step_safety_<TIMESTAMP>",
+      "episode_time_s": 10,
+      "num_episodes": 1,
+      "fps": 10,
+      "push_to_hub": false
+    }
+  },
+  "command_candidate": "./.venv/bin/lerobot-rollout --strategy.type=sentry --policy.path=results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000200/pretrained_model --robot.type=so101_follower --robot.port=/dev/tty.usbmodem5C4C1285061 --robot.skip_motor_check=true --robot.disable_torque_on_disconnect=false --dataset.repo_id=rollout_so101_object_target_grasp_v1_10demo_act_200step_safety --dataset.root=results/so101_lab/rollouts/rollout_so101_object_target_grasp_v1_10demo_act_200step_safety_<TIMESTAMP> --dataset.episode_time_s=10 --dataset.num_episodes=1 --dataset.push_to_hub=false --fps=10 --inference.type=sync",
+  "observation_adapter": {
+    "source_key": "observation.state",
+    "target_key": "observation.environment_state",
+    "preserve_existing": true,
+    "tensor_numpy_list_safe": true
+  },
+  "notes": "この safety rollout は dry-run 段階です。dataset.root は wrapper script でタイムスタンプ付きへ解決し、episode_duration は dataset.episode_time_s=10 を使います。dataset.num_episodes=1 で 1 episode 後に自然終了し、dataset.push_to_hub=false なので Hub push は行いません。現行 CLI に observation adapter を差し込む位置は確認しつつ、まずは adapter と config を固定します。"
+}

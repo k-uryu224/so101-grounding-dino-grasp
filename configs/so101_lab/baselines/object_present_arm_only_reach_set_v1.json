@@ -1,0 +1,83 @@
+{
+  "set_id": "object_present_arm_only_reach_set_v1",
+  "status": "usable",
+  "task_type": "object_present_arm_only_reach",
+  "task_instruction": "Move the SO-ARM101 arm slowly toward the visible object without touching, grasping, or using the gripper, then hold the final pose.",
+  "total_episodes": 3,
+  "adopted_usable_count": 3,
+  "object": {
+    "present": true,
+    "description": "visible object used as the reach target",
+    "placement_notes": "Object was placed near the intended reach target. The task is to approach the object without touching, pushing, grasping, or using the gripper."
+  },
+  "gripper": {
+    "intended_use": false,
+    "note": "This set is object-present and arm-only. It is not a grasping dataset and not a gripper-control dataset. gripper.pos may appear in the LeRobot action schema, but it is not part of the task objective.",
+    "replay_arm_only": true,
+    "replay_excluded_action_keys": [
+      "gripper.pos"
+    ],
+    "replay_gripper_action_is_task_objective": false,
+    "replay_action_filter_requested": true,
+    "replay_action_filter_enforced": false,
+    "replay_action_filter_note": "Current wrapper uses lerobot-replay as a subprocess, so gripper.pos exclusion is recorded as metadata only and is not yet enforced during replay."
+  },
+  "superseded_runs": [
+    {
+      "dataset_repo_id": "k-uryu/so101-object-present-arm-only-reach-20260618-150150",
+      "dataset_root": "results/lerobot_datasets/so101-object-present-arm-only-reach-20260618-150150",
+      "episode": 0,
+      "superseded_run": "replay-object-present-arm-only-reach-150150-1",
+      "superseded_by": "replay-object-present-arm-only-reach-150150-2",
+      "reason": "The first wrapper run was generated before object metadata was corrected and therefore recorded object_present=false."
+    }
+  ],
+  "episodes": [
+    {
+      "dataset_repo_id": "k-uryu/so101-object-present-arm-only-reach-20260618-150150",
+      "dataset_root": "results/lerobot_datasets/so101-object-present-arm-only-reach-20260618-150150",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-present-arm-only-reach-150150-2",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-present-arm-only-reach-150150-2",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "object_present": true
+      },
+      "note": "Adopted usable episode. replay-object-present-arm-only-reach-150150-1 was superseded by this corrected wrapper run."
+    },
+    {
+      "dataset_repo_id": "k-uryu/so101-object-present-arm-only-reach-20260618-151024",
+      "dataset_root": "results/lerobot_datasets/so101-object-present-arm-only-reach-20260618-151024",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-present-arm-only-reach-151024-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-present-arm-only-reach-151024-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "object_present": true
+      },
+      "note": "Adopted usable episode."
+    },
+    {
+      "dataset_repo_id": "k-uryu/so101-object-present-arm-only-reach-20260618-151318",
+      "dataset_root": "results/lerobot_datasets/so101-object-present-arm-only-reach-20260618-151318",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-present-arm-only-reach-151318-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-present-arm-only-reach-151318-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "object_present": true
+      },
+      "note": "Adopted usable episode."
+    }
+  ],
+  "collection_note": "This is the first object-present arm-only reach set created after the simple arm-only reach baseline. All adopted episodes completed record -> standalone replay -> SO101 Lab wrapper replay -> artifact capture -> quality table registration."
+}

@@ -175,3 +175,358 @@ We welcome contributions from everyone in the community! To get started, please 
 <div align="center">
 <sub>Built by the <a href="https://huggingface.co/lerobot">LeRobot</a> team at <a href="https://huggingface.co">Hugging Face</a> with ❤️</sub>
 </div>
+
+
+## Research Prototype: Grid Memory Summaries
+
+This repository also contains a lightweight research prototype for studying how different memory summarization strategies affect LLM-based robot action selection in a simple 2D grid before moving to SO-ARM101 fixed-motion demos.
+
+This prototype does not prove that long-term memory is bad.
+It evaluates the failure modes of naive append-only natural-language memory and simple non-symbolic summaries when used for LLM-based robot action selection.
+The final symbolic protocol is intentionally left for a later research stage.
+
+このプロトタイプは、長期メモリそのものが悪いことを示すものではない。
+未圧縮・未検索・未構造化な自然文メモリや、単純な非記号的要約を
+LLMベースのロボット行動選択に用いた場合の課題を観測するものである。
+最終的な symbolic protocol は、次の研究段階で導入する。
+
+### Scope
+
+- Phase 1 extends the existing working 2D grid experiment with richer CSV logging, oracle comparison, and explicit separation between `invalid_output` and `request_error`.
+- Phase 2 compares `NoMemory`, `RawAppendMemory`, `RecentKMemory`, `ShortNaturalSummaryMemory`, `KeywordStatsMemory`, `SimpleRetrievalMemory`, and `TooShortSummaryMemory`.
+- Phase 3 adds a dry-run-first robot executor scaffold so the same fixed action names can later be connected to SO-ARM101 / LeRobot motions.
+- `SymbolicProtocolMemory` is intentionally not implemented in this prototype and raises `NotImplementedError`.
+
+### Key Files
+
+- `src/lerobot/research/local_llm_grid.py`: core environment, policies, memory strategies, CSV logging, analysis helpers, and robot executor scaffold.
+- `scripts/run_grid_experiment.py`: single-condition runner.
+- `scripts/run_summary_experiment.py`: multi-condition batch runner.
+- `scripts/analyze_results.py`: Markdown report generator.
+- `scripts/run_robot_demo.py`: dry-run or scaffolded SO-ARM101 demo entrypoint.
+
+### Memory Strategies and Their Roles
+
+- `RawAppendMemory`: preserves the full natural-language history and exposes prompt growth, latency growth, and instruction dilution.
+- `RecentKMemory`: limits prompt size by keeping only the latest `k` memories, but can forget older useful information.
+- `ShortNaturalSummaryMemory`: keeps a compact heuristic natural-language summary, but may lose state-specific detail.
+- `KeywordStatsMemory`: compresses behavior into readable action statistics, but drops spatial structure and fine causality.
+- `SimpleRetrievalMemory`: selects heuristically relevant memories, but depends on retrieval rules.
+- `TooShortSummaryMemory`: intentionally over-compresses the history so we can observe failure from excessive abstraction.
+
+### Result Interpretation
+
+- `invalid_output` means the model returned malformed JSON or an action outside `left`, `right`, `forward`, `stop`.
+- `request_error` means the environment or API failed, such as missing Ollama models, connection failures, HTTP errors, or incompatible endpoints.
+- `request_error` should not be interpreted as a reasoning failure when analyzing model behavior.
+
+
+## Route selection mode
+
+In route selection mode, the VLM does not choose the next low-level action.
+Instead, the system draws candidate routes A/B/C on the whole image, and the VLM selects one route ID.
+
+This avoids repeated local forward decisions and lets the VLM reason over the whole path.
+Memory-guided visual prompts are attached to route candidates and failure points instead of floating near the robot only.
+
+route selection mode では、VLMは次の1手を選ばない。
+システムが画像全体に候補ルート A/B/C を描画し、VLMはどのルートを選ぶかだけを判断する。
+
+これにより、毎stepの局所的な forward 偏重を避け、経路全体に対する過去失敗・成功経験を評価できる。
+memory-guided visual prompt は、ロボット周辺ではなく、候補ルートと失敗地点に紐づけて描画する。
+
+## Fixed motion calibration
+
+Before running route selection on the real SO-ARM101, fixed motion calibration should be performed.
+If fixed motions do not create visible and safe changes in the camera image, route selection may not be meaningful on the real robot.
+
+実機 SO-ARM101 で route selection を行う前に、固定モーション calibration を行う。
+固定モーションがカメラ画像上で十分に見える変化を作らない場合、VLM による route selection を実機に接続しても意味が弱くなる。
+
+## Real Robot Bring-up
+
+Step 1: camera scan
+
+```bash
+uv run python -m scripts.scan_cameras \
+  --max-index 10 \
+  --save-preview true \
+  --out-dir results/camera_scan
+```
+
+Step 2: overhead camera adjustment
+
+```bash
+uv run python -m scripts.adjust_camera_position \
+  --camera-index 1 \
+  --camera-role overhead \
+  --show-grid true \
+  --show-center true \
+  --grid-rows 5 \
+  --grid-cols 5 \
+  --out-dir results/camera_adjustment
+```
+
+Step 3: robot wiring inspection
+
+```bash
+uv run python -m scripts.inspect_robot_wiring \
+  --robot-backend lerobot \
+  --enable-robot \
+  --read-observation true \
+  --print-action-template true
+```
+
+Step 4: stop action
+
+```bash
+uv run python -m scripts.run_robot_vlm_demo \
+  --robot-backend lerobot \
+  --enable-robot \
+  --selection-mode action \
+  --forced-action stop \
+  --speed low \
+  --max-actions 1 \
+  --require-confirmation true \
+  --out-dir results/robot_stop_test
+```
+
+Step 5: forward x1
+
+```bash
+uv run python -m scripts.run_robot_vlm_demo \
+  --robot-backend lerobot \
+  --enable-robot \
+  --selection-mode action \
+  --forced-action forward \
+  --speed low \
+  --max-actions 1 \
+  --require-confirmation true \
+  --out-dir results/robot_forward_x1
+```
+
+Step 6: forced route B real
+
+```bash
+uv run python -m scripts.run_robot_vlm_demo \
+  --robot-backend lerobot \
+  --enable-robot \
+  --selection-mode route \
+  --forced-route B \
+  --condition memory_guided_route_candidates \
+  --speed low \
+  --max-route-actions 5 \
+  --require-confirmation true \
+  --out-dir results/robot_route_B_real
+```
+
+Step 7: VLM route real with overhead camera
+
+```bash
+uv run python -m scripts.run_robot_vlm_demo \
+  --model gemma4:latest \
+  --robot-backend lerobot \
+  --camera-backend opencv \
+  --camera-index 1 \
+  --camera-role overhead \
+  --observation-source camera \
+  --enable-robot \
+  --selection-mode route \
+  --condition memory_guided_route_candidates \
+  --speed low \
+  --max-route-actions 5 \
+  --require-confirmation true \
+  --out-dir results/robot_vlm_route_real
+```
+
+### Example Commands
+
+Phase 1 baseline:
+
+```bash
+python -m scripts.run_grid_experiment \
+  --agent rule \
+  --memory no_memory \
+  --trials 20 \
+  --out results/rule_baseline.csv
+```
+
+Phase 2 summary experiment:
+
+```bash
+python -m scripts.run_summary_experiment \
+  --models llama3.2 qwen2.5 \
+  --memory-strategies no_memory raw recent_k short_summary keyword_stats retrieval too_short_summary \
+  --trials 30 \
+  --json-mode true \
+  --out-dir results/summary_experiment
+```
+
+Analysis:
+
+```bash
+python -m scripts.analyze_results \
+  --input-dir results/summary_experiment \
+  --out reports/summary_experiment_report.md
+```
+
+Phase 3 dry-run robot demo:
+
+```bash
+python -m scripts.run_robot_demo \
+  --memory short_summary \
+  --agent ollama \
+  --model llama3.2 \
+  --dry-run \
+  --max-actions 10
+```
+
+### Ollama Notes
+
+- The default endpoint is `http://localhost:11434/api/generate`.
+- If `/api/chat` is explicitly used and returns `404`, the prototype falls back to `/api/generate`.
+- The runner checks `/api/tags` before use so model absence can be logged as `request_error` rather than `invalid_output`.
+- When available, the CSV logs keep `prompt_eval_count`, `eval_count`, `prompt_eval_duration`, `eval_duration`, and `total_duration`.
+
+### Safety Notes for SO-ARM101 / LeRobot Demos
+
+- The default executor is always dry-run.
+- `--enable-robot` is required before any non-dry-run path is attempted.
+- The LLM never outputs joint angles, coordinates, trajectories, or motor commands.
+- Only the fixed action names `left`, `right`, `forward`, `stop` are exposed to the model.
+- The current `LeRobotSOARMExecutor` is a scaffold and should be wired to safe low-speed fixed motions before real hardware use.
+
+### CSV Highlights
+
+The trial-level CSV includes fields such as `trial_id`, `map_id`, `model_name`, `agent_type`, `memory_strategy`, `memory_token_length_approx`, `prompt_length_chars`, `prompt_token_length_approx`, `result`, `error_type`, `error_message`, `steps_taken`, `latency_sec_total`, `oracle_action_first_step`, `action_correct_rate`, and `memory_text`.
+
+The step-level CSV includes fields such as `current_position`, `target_position`, `obstacle_positions`, `prompt`, `parsed_action`, `oracle_actions`, `action_correct`, `distance_before`, `distance_after`, `collision`, `latency_sec`, `error_type`, and `error_message`.
+
+### TODO
+
+- Add a richer multi-map curriculum for stronger retrieval experiments.
+- Add a more faithful LeRobot SO-ARM101 fixed-motion adapter once hardware configuration is available.
+- Implement the later-phase symbolic protocol separately from this prototype.
+
+## Research Prototype: Experience-Grounded Visual Prompting
+
+This repository also contains a VLM-oriented extension of the existing 2D grid experiment.
+This prototype is not only about improving VLM accuracy a little.
+Its goal is to test whether failures can be avoided by grounding past experience back into the current visual input when the current image alone is ambiguous.
+
+このプロトタイプは、VLM の精度を少し上げることだけを目的としない。
+目的は、現在画像だけでは判断しにくい状況において、
+過去経験を現在の視覚入力へ接地することで、
+同じ失敗を避けられるかを検証することである。
+
+Memory-guided visual prompting is not just image annotation.
+Static visual prompting uses only the current image.
+Memory-guided visual prompting uses retrieved past experiences
+from an external episodic memory store to decide which visual hints
+should be overlaid on the current image.
+
+メモリ誘導型視覚プロンプティングは、単なる画像加工ではない。
+通常の画像加工は現在画像だけに基づいてマークを付ける。
+一方、メモリ誘導型視覚プロンプティングは、
+外部エピソードメモリから検索した過去経験に基づいて、
+現在画像に危険方向や有望方向を重ねる。
+
+### Conditions
+
+- `raw_image`: current grid image plus the task instruction.
+- `raw_text_memory`: raw grid image plus natural-language memory.
+- `summary_text_memory`: raw grid image plus short natural-language summary memory.
+- `static_visual_prompt`: image annotations derived only from the current grid state.
+- `memory_guided_visual_prompt`: image annotations driven by retrieved episodic memories.
+- `hybrid_memory_guided_visual_prompt`: memory-guided image annotations plus a short memory explanation.
+- `route_candidates`: draw route candidates A/B/C from the current image only.
+- `memory_guided_route_candidates`: draw route candidates with memory-guided risk/success symbols.
+
+
+In route selection mode, the VLM does not choose the next low-level action.
+Instead, the system draws multiple candidate routes on the image, and the VLM selects one route ID.
+
+This is used because step-by-step VLM action selection often leads to repeated forward actions and local failures.
+Route candidate selection allows the VLM to reason over the whole path and makes memory-guided visual prompts easier to evaluate.
+
+route selection mode では、VLMは次の1手を選ばない。
+システムが画像上に候補ルート A/B/C を描画し、VLMはどのルートを選ぶかだけを判断する。
+
+これは、毎stepの action 選択では forward 偏重や局所判断が起きやすいためである。
+候補ルート選択にすることで、経路全体に対して過去失敗や成功経験を視覚的に重ねられる。
+
+### Example Commands
+
+```bash
+uv run python -m scripts.run_vlm_grid_experiment \
+  --model gemma4:latest \
+  --condition memory_guided_route_candidates \
+  --selection-mode route \
+  --scenario memory_detour_5x5 \
+  --trials 5 \
+  --max-steps 8 \
+  --apply-memory-from-trial 2 \
+  --cell-size 64 \
+  --json-mode true \
+  --out results/vlm_gemma4_memory_routes.csv
+```
+
+```bash
+uv run python -m scripts.run_vlm_grid_experiment \
+  --model gemma4:latest \
+  --condition route_candidates \
+  --selection-mode route \
+  --scenario memory_detour_5x5 \
+  --trials 5 \
+  --max-steps 8 \
+  --cell-size 64 \
+  --json-mode true \
+  --out results/vlm_gemma4_static_routes.csv
+```
+
+```bash
+uv run python -m scripts.calibrate_robot_motions \
+  --robot-backend dryrun \
+  --camera-backend dummy \
+  --actions left right forward stop \
+  --repeat-counts 1 2 3 \
+  --speed low \
+  --out results/robot_motion_calibration_dryrun.csv
+```
+
+VLA is not the main implementation in this prototype.
+Trajectory generation, trajectory candidate selection, and VLA fine-tuning are reserved for future work.
+
+### Robot Demo Safety
+
+- VLM does not output joint angles, coordinates, or trajectories directly.
+- VLM output is limited to the high-level actions `left`, `right`, `forward`, and `stop`.
+- Execution is restricted to fixed Python-side motion primitives.
+- The default mode is dry-run.
+- Real execution requires `--enable-robot`.
+- The default speed should remain `low`.
+- `--max-actions 5` or lower is recommended.
+- A human should be able to inspect each run when needed.
+- We do not run experiments that intentionally cause physical collisions.
+
+
+### Episode Modes: Reset vs Continuous
+
+`reset_trial` mode restarts from the same initial position for each trial.
+This is useful for controlled comparisons, but it does not represent practical task continuation.
+
+`continuous_task` mode keeps the robot in the same episode without a full reset,
+stores failure experiences, and replans on the next decision round using memory-guided visual prompts.
+In this prototype we prioritize `continuous_task` for practical evaluation.
+
+reset_trial mode は、同じ初期条件から再試行する制御実験である。
+これはメモリの効果を比較しやすい一方で、実用的なタスク継続とは異なる。
+
+continuous_task mode は、ロボットが元の位置に戻らず、
+同じepisode内で失敗経験を保存し、次のdecision_roundで再計画する設定である。
+本研究では、実用性に近い評価として continuous_task mode を重視する。
+
+本研究で重要なのは、環境を暗記することではなく、
+現在のタスク遂行中に得た失敗経験を、次の視覚判断へ反映することである。
+そのため、continuous_task mode では、失敗後に完全リセットせず、
+現在位置または安全位置から再計画を行う。

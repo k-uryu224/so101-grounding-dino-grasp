@@ -1,0 +1,21 @@
+{
+  "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged",
+  "target_names": [
+    "pen",
+    "white_box"
+  ],
+  "episode_targets": {
+    "0": "pen",
+    "1": "white_box",
+    "2": "white_box",
+    "3": "pen",
+    "4": "white_box",
+    "5": "pen",
+    "6": "white_box",
+    "7": "pen",
+    "8": "white_box",
+    "9": "pen"
+  },
+  "label_source": "baseline_metadata",
+  "note": "Checked before building target-conditioned dataset."
+}

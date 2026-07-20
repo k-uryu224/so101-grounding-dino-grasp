@@ -1,0 +1,137 @@
+{
+  "set_id": "object_grasp_minimal_trial_set_v1",
+  "status": "usable_trial_set",
+  "task_type": "object_grasp_minimal_trial",
+  "task_instruction": "Move to the visible object, close the gripper to attempt a minimal grasp, and hold briefly.",
+  "total_episodes": 3,
+  "adopted_usable_count": 3,
+  "grasp_success_count": 3,
+  "object_present": true,
+  "object": {
+    "present": true,
+    "description": "visible object used as the minimal grasp target",
+    "placement_notes": "Object was placed near the intended minimal grasp target. The task is to approach the object, close the gripper to attempt a minimal grasp, and hold briefly."
+  },
+  "grasp": {
+    "enabled": true,
+    "trial": true,
+    "gripper_close_intended": true,
+    "grasp_intended": true,
+    "lift_intended": false,
+    "place_intended": false,
+    "hold_briefly_intended": true,
+    "note": "Minimal grasp trial means the robot approaches the visible object, closes the gripper, and holds briefly. Lifting or placing the object is not required."
+  },
+  "camera": {
+    "setup": "multi_camera",
+    "primary_camera_role": "wrist",
+    "wrist_camera_index": 0,
+    "overhead_camera_index": 1,
+    "wrist_camera_role": "wrist",
+    "overhead_camera_role": "overhead",
+    "wrist_camera_note": "手首カメラは、グリッパーと物体の近接状態および把持状態の確認に使います。",
+    "overhead_camera_note": "俯瞰カメラは、全体位置と物体の移動確認に使います。",
+    "note": "multi-camera artifact は wrist と overhead の両方で保存します。legacy root の captures は primary camera である wrist の mirror として扱います。"
+  },
+  "gripper": {
+    "intended_use": true,
+    "note": "この set は object ありの minimal grasp trial です。pick-and-place dataset ではなく、lift / place / bin insertion は intended ではありません。",
+    "replay_arm_only": false,
+    "replay_excluded_action_keys": [],
+    "replay_gripper_action_is_task_objective": true,
+    "replay_action_filter_requested": false,
+    "replay_action_filter_enforced": false,
+    "replay_action_filter_note": "この set では gripper close を task objective の一部として使うため、action exclusion は要求していません。"
+  },
+  "related_sets": [
+    {
+      "set_id": "simple_arm_only_reach_set_v1",
+      "relation": "prior_arm_only_baseline",
+      "note": "Arm-only reach baseline before any object-present task."
+    },
+    {
+      "set_id": "object_present_arm_only_reach_set_v1",
+      "relation": "prior_object_present_reach",
+      "note": "Object-present reach without contact, grasp, or gripper-close."
+    },
+    {
+      "set_id": "object_pregrasp_arm_only_reach_set_v1",
+      "relation": "prior_pregrasp",
+      "note": "Open-gripper pre-grasp set immediately before the current minimal grasp trial."
+    }
+  ],
+  "quality_notes": [
+    "141615: grasp_success。物体を挟めており、brief hold まで確認できています。",
+    "142111: grasp_success。ただし一部の camera artifact に white clipping / overexposure が残っています。",
+    "142527: grasp_success。照明変更後に収集し、白飛びが改善しています。"
+  ],
+  "episodes": [
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-grasp-minimal-trial-20260619-141615",
+      "dataset_root": "results/lerobot_datasets/so101-object-grasp-minimal-trial-20260619-141615",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-grasp-minimal-trial-141615-multicam-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-grasp-minimal-trial-141615-multicam-1",
+      "visual_grasp_result": "grasp_success",
+      "camera_quality_note": "物体を挟めており、brief hold できている",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_grasp_result": "grasp_success"
+      },
+      "note": "物体を挟めており、brief hold できている"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-grasp-minimal-trial-20260619-142111",
+      "dataset_root": "results/lerobot_datasets/so101-object-grasp-minimal-trial-20260619-142111",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-grasp-minimal-trial-142111-multicam-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-grasp-minimal-trial-142111-multicam-1",
+      "visual_grasp_result": "grasp_success",
+      "camera_quality_note": "動作としては grasp_success。ただし一部の camera artifact に white clipping / overexposure が見られる",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_grasp_result": "grasp_success"
+      },
+      "note": "動作としては grasp_success。ただし一部の camera artifact に white clipping / overexposure が見られる"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-grasp-minimal-trial-20260619-142527",
+      "dataset_root": "results/lerobot_datasets/so101-object-grasp-minimal-trial-20260619-142527",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-grasp-minimal-trial-142527-multicam-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-grasp-minimal-trial-142527-multicam-1",
+      "visual_grasp_result": "grasp_success",
+      "camera_quality_note": "照明を変更した後に収集。白飛びが改善し、物体を挟めて brief hold できている",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_grasp_result": "grasp_success"
+      },
+      "note": "照明を変更した後に収集。白飛びが改善し、物体を挟めて brief hold できている"
+    }
+  ],
+  "collection_note": "これは usable な minimal grasp trial set です。pick-and-place dataset ではなく、各 episode は close + brief hold のみを記録し、lift / place / bin insertion は含みません。"
+}

@@ -91,14 +91,17 @@ class SOFollower(Robot):
         and torque can be safely disabled to run calibration.
         """
 
-        self.bus.connect()
-        if not self.is_calibrated and calibrate:
+        skip_motor_check = getattr(self.config, "skip_motor_check", False)
+        self.bus.connect(handshake=not skip_motor_check)
+        if not skip_motor_check and not self.is_calibrated and calibrate:
             logger.info(
                 "Mismatch between calibration values in the motor and the calibration file or no calibration file found"
             )
             self.calibrate()
 
-        for cam in self.cameras.values():
+        logger.info("%s camera connect order: %s", self, list(self.cameras.keys()))
+        for cam_key, cam in self.cameras.items():
+            logger.info("%s connecting camera '%s' via %s", self, cam_key, cam)
             cam.connect()
 
         self.configure()
@@ -153,9 +156,14 @@ class SOFollower(Robot):
         print("Calibration saved to", self.calibration_fpath)
 
     def configure(self) -> None:
-        with self.bus.torque_disabled():
-            self.bus.configure_motors()
+        skip_motor_check = getattr(self.config, "skip_motor_check", False)
+        torque_scope = [motor for motor in self.bus.motors if not (skip_motor_check and motor == "gripper")]
+        with self.bus.torque_disabled(torque_scope if skip_motor_check else None):
+            if not skip_motor_check:
+                self.bus.configure_motors()
             for motor in self.bus.motors:
+                if skip_motor_check and motor == "gripper":
+                    continue
                 self.bus.write("Operating_Mode", motor, OperatingMode.POSITION.value)
                 # Set P_Coefficient to lower value to avoid shakiness (Default is 32)
                 self.bus.write("P_Coefficient", motor, 16)
@@ -178,7 +186,16 @@ class SOFollower(Robot):
     def get_observation(self) -> RobotObservation:
         # Read arm position
         start = time.perf_counter()
-        obs_dict = self.bus.sync_read("Present_Position")
+        try:
+            obs_dict = self.bus.sync_read("Present_Position")
+        except Exception:
+            obs_dict = {}
+            fallback_motors = [motor for motor in self.bus.motors if motor != "gripper"]
+            if fallback_motors:
+                try:
+                    obs_dict = self.bus.sync_read("Present_Position", fallback_motors)
+                except Exception:
+                    obs_dict = {}
         obs_dict = {f"{motor}.pos": val for motor, val in obs_dict.items()}
         dt_ms = (time.perf_counter() - start) * 1e3
         logger.debug(f"{self} read state: {dt_ms:.1f}ms")

@@ -1,0 +1,51 @@
+{
+  "foundation_name": "SO101 Target-Conditioned Grasp Foundation v1",
+  "final_implementation_goal": "Public-pretrained, self-adapted, target-conditioned SO101 grasp policy",
+  "main_task": "object_target_grasp",
+  "baseline_policy_priority": ["ACT", "DiffusionPolicy"],
+  "public_pretrain_datasets": [
+    {
+      "dataset_id": "bursomi/so101_grasp_dataset",
+      "role": "primary_motion_prior_pretrain"
+    },
+    {
+      "dataset_id": "lerobot/svla_so101_pickplace",
+      "role": "secondary_pickplace_reference"
+    }
+  ],
+  "self_data_roles": {
+    "self_pilot_data": [
+      "simple_arm_only_reach_set_v1",
+      "object_present_arm_only_reach_set_v1",
+      "object_pregrasp_arm_only_reach_set_v1",
+      "object_grasp_minimal_trial_set_v1",
+      "object_lift_minimal_trial_set_v1",
+      "object_place_minimal_trial_set_v1"
+    ],
+    "self_research_data_next": [
+      "object_target_grasp_v1"
+    ]
+  },
+  "canonical_action_schema": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "camera_schema": {
+    "primary": "wrist",
+    "secondary": "overhead"
+  },
+  "evaluation_labels": [
+    "target_grasp_success",
+    "target_lift_success",
+    "wrong_object_grasped",
+    "no_grasp",
+    "pushed_object",
+    "dropped_object",
+    "partial_contact"
+  ],
+  "notes": "This manifest defines the implementation target for a Physical AI research foundation. It is not a dataset-paper target by itself."
+}

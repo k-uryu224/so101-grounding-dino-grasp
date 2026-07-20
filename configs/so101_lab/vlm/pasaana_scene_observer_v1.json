@@ -1,0 +1,20 @@
+{
+  "config_name": "pasaana_scene_observer_v1",
+  "vlm_backend": "pasaana",
+  "ollama_endpoint": "",
+  "ollama_endpoint_env": "SO101_VLM_ENDPOINT",
+  "vlm_model": "llava:latest",
+  "vlm_model_env": "SO101_VLM_MODEL",
+  "task_instruction": "Grasp the pen.",
+  "target_name": "pen",
+  "output_schema": [
+    "target_name",
+    "target_visible",
+    "target_location",
+    "distractors",
+    "confidence",
+    "recommended_action",
+    "risk_notes"
+  ],
+  "notes": "pasaana は Ollama 互換 endpoint として扱います。CLI > config JSON > env var > safe default の順で解決します。"
+}

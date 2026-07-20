@@ -84,15 +84,71 @@ def resize_robot_observation_image(image: torch.tensor, resize_dims: tuple[int, 
     return resized.squeeze(0)
 
 
+def remap_observation_keys(
+    observation: dict[str, Any],
+    rename_map: dict[str, str] | None = None,
+    duplicate_image_map: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Rename observation keys, then optionally duplicate image entries into required policy slots."""
+    remapped = dict(observation)
+    if rename_map:
+        remapped = {rename_map.get(key, key): value for key, value in remapped.items()}
+    if duplicate_image_map:
+        for source_key, target_key in duplicate_image_map.items():
+            if source_key in remapped and target_key not in remapped:
+                remapped[target_key] = remapped[source_key]
+    return remapped
+
+
+def remap_observation_feature_schema(
+    features: dict[str, PolicyFeature],
+    rename_map: dict[str, str] | None = None,
+    duplicate_image_map: dict[str, str] | None = None,
+) -> dict[str, PolicyFeature]:
+    """Apply the same observation-key mapping to a PolicyFeature schema."""
+    remapped = dict(features)
+    if rename_map:
+        remapped = {rename_map.get(key, key): value for key, value in remapped.items()}
+    if duplicate_image_map:
+        for source_key, target_key in duplicate_image_map.items():
+            if source_key in remapped and target_key not in remapped:
+                remapped[target_key] = remapped[source_key]
+    return remapped
+
+
+def remap_observation_stats(
+    stats: dict[str, dict[str, Any]] | None,
+    rename_map: dict[str, str] | None = None,
+    duplicate_image_map: dict[str, str] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Apply the same observation-key mapping to normalization stats."""
+    remapped = dict(stats or {})
+    if rename_map:
+        remapped = {rename_map.get(key, key): value for key, value in remapped.items()}
+    if duplicate_image_map:
+        for source_key, target_key in duplicate_image_map.items():
+            if source_key in remapped and target_key not in remapped:
+                remapped[target_key] = remapped[source_key]
+    return remapped
+
+
 # TODO(Steven): Consider implementing a pipeline step for this
 def raw_observation_to_observation(
     raw_observation: RawObservation,
     lerobot_features: dict[str, dict],
     policy_image_features: dict[str, PolicyFeature],
+    rename_map: dict[str, str] | None = None,
+    duplicate_image_map: dict[str, str] | None = None,
 ) -> Observation:
     observation = {}
 
-    observation = prepare_raw_observation(raw_observation, lerobot_features, policy_image_features)
+    observation = prepare_raw_observation(
+        raw_observation,
+        lerobot_features,
+        policy_image_features,
+        rename_map,
+        duplicate_image_map,
+    )
     for k, v in observation.items():
         if isinstance(v, torch.Tensor):  # VLAs present natural-language instructions in observations
             if "image" in k:
@@ -144,12 +200,15 @@ def prepare_raw_observation(
     robot_obs: RawObservation,
     lerobot_features: dict[str, dict],
     policy_image_features: dict[str, PolicyFeature],
+    rename_map: dict[str, str] | None = None,
+    duplicate_image_map: dict[str, str] | None = None,
 ) -> Observation:
     """Matches keys from the raw robot_obs dict to the keys expected by a given policy (passed as
     policy_image_features)."""
     # 1. {motor.pos1:value1, motor.pos2:value2, ..., laptop:np.ndarray} ->
     # -> {observation.state:[value1,value2,...], observation.images.laptop:np.ndarray}
     lerobot_obs = make_lerobot_observation(robot_obs, lerobot_features)
+    lerobot_obs = remap_observation_keys(lerobot_obs, rename_map, duplicate_image_map)
 
     # 2. Greps all observation.images.<> keys
     image_keys = list(filter(is_image_key, lerobot_obs))
@@ -270,6 +329,47 @@ class RemotePolicyConfig:
     actions_per_chunk: int
     device: str = "cpu"
     rename_map: dict[str, str] = field(default_factory=dict)
+    duplicate_image_map: dict[str, str] = field(default_factory=dict)
+
+
+def adapt_processor_observation_schema(
+    policy_processor: Any,
+    rename_map: dict[str, str] | None = None,
+    duplicate_image_map: dict[str, str] | None = None,
+) -> Any:
+    """Retarget processor observation features/stats to the renamed live observation schema."""
+    for step in getattr(policy_processor, "steps", []):
+        if hasattr(step, "rename_map") and rename_map is not None:
+            step.rename_map = rename_map
+
+        if hasattr(step, "features") and isinstance(step.features, dict):
+            step.features = remap_observation_feature_schema(step.features, rename_map, duplicate_image_map)
+
+        if hasattr(step, "stats"):
+            step.stats = remap_observation_stats(step.stats, rename_map, duplicate_image_map)
+
+        if hasattr(step, "_tensor_stats") and hasattr(step, "device") and hasattr(step, "dtype"):
+            step._tensor_stats = {
+                key: {
+                    stat_name: torch.as_tensor(stat_value, device=step.device, dtype=step.dtype)
+                    for stat_name, stat_value in stat_group.items()
+                }
+                for key, stat_group in remap_observation_stats(
+                    getattr(step, "stats", None), rename_map, duplicate_image_map
+                ).items()
+            }
+            if hasattr(step, "_reshape_visual_stats"):
+                step._reshape_visual_stats()
+
+        if hasattr(step, "normalize_observation_keys") and step.normalize_observation_keys is not None:
+            normalized_keys = {rename_map.get(key, key) if rename_map else key for key in step.normalize_observation_keys}
+            if duplicate_image_map:
+                for source_key, target_key in duplicate_image_map.items():
+                    if source_key in normalized_keys and target_key not in normalized_keys:
+                        normalized_keys.add(target_key)
+            step.normalize_observation_keys = normalized_keys
+
+    return policy_processor
 
 
 def _compare_observation_states(obs1_state: torch.Tensor, obs2_state: torch.Tensor, atol: float) -> bool:

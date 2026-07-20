@@ -70,7 +70,7 @@ from lerobot.utils.utils import log_say
 from ..configs import DAggerKeyboardConfig, DAggerPedalConfig, DAggerStrategyConfig
 from ..context import RolloutContext
 from ..robot_wrapper import ThreadSafeRobot
-from .core import RolloutStrategy, estimate_max_episode_seconds, safe_push_to_hub, send_next_action
+from .core import RolloutStrategy, resolve_episode_duration_seconds, safe_push_to_hub, send_next_action
 
 PYNPUT_AVAILABLE = _pynput_available
 keyboard = None
@@ -330,7 +330,10 @@ class DAggerStrategy(RolloutStrategy):
 
     Recording modes:
         ``record_autonomous=True``: Sentry-like continuous recording with
-            time-based episode rotation.  Intervention frames tagged True.
+            time-based episode rotation.  ``dataset.episode_time_s`` is
+            preferred when set; otherwise the episode duration falls back
+            to the conservative video-size estimate.  Intervention frames
+            tagged True.
         ``record_autonomous=False``: Only correction windows recorded.
             Each correction = one episode.  Upload on demand via key3.
     """
@@ -352,8 +355,11 @@ class DAggerStrategy(RolloutStrategy):
         self._init_engine(ctx)
         self._push_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="dagger-push")
         target_mb = self.config.target_video_file_size_mb or DEFAULT_VIDEO_FILE_SIZE_IN_MB
-        self._episode_duration_s = estimate_max_episode_seconds(
-            ctx.data.dataset_features, ctx.runtime.cfg.fps, target_size_mb=target_mb
+        self._episode_duration_s = resolve_episode_duration_seconds(
+            ctx.runtime.cfg.dataset,
+            ctx.data.dataset_features,
+            ctx.runtime.cfg.fps,
+            target_size_mb=target_mb,
         )
 
         if self.config.input_device == "keyboard":

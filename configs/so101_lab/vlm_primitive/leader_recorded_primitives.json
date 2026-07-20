@@ -1,0 +1,4503 @@
+{
+  "version": "v1_leader_recorded_delta",
+  "units": "motor_position_delta",
+  "description": "Leader-recorded SO101 primitive delta presets. Codex must not infer motion semantics.",
+  "source": "leader_recorded",
+  "record_mode": "start_end_delta",
+  "presets": {
+    "move_left_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -4.615384615384615,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.18681318681319,
+        "wrist_flex": 61.142857142857146,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 17.293835068054445
+      },
+      "end_state": {
+        "shoulder_pan": -15.340659340659341,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.0989010989011,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 17.373899119295437
+      },
+      "target_state": {
+        "shoulder_pan": -15.340659340659341,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.0989010989011,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 17.373899119295437
+      },
+      "leader_start_state": {
+        "shoulder_pan": -4.615384615384615,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.18681318681319,
+        "wrist_flex": 61.142857142857146,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 17.293835068054445
+      },
+      "leader_end_state": {
+        "shoulder_pan": -15.340659340659341,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.0989010989011,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 17.373899119295437
+      },
+      "follower_start_state": {
+        "shoulder_pan": 36.92307692307692,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.89010989010988,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 36.92307692307692,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.89010989010988,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.080064
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -10.725275
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.351648
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_left_small.",
+      "recorded_at": "2026-06-24T14:35:34.743390",
+      "sample_count": 30
+    },
+    "move_right_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 0.3076923076923077,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.527472527472526,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": -0.04395604395604396,
+        "gripper": 17.373899119295437
+      },
+      "end_state": {
+        "shoulder_pan": 18.505494505494507,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.879120879120876,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": 0.3076923076923077,
+        "gripper": 17.373899119295437
+      },
+      "target_state": {
+        "shoulder_pan": 18.505494505494507,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.879120879120876,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": 0.3076923076923077,
+        "gripper": 17.373899119295437
+      },
+      "leader_start_state": {
+        "shoulder_pan": 0.3076923076923077,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.527472527472526,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": -0.04395604395604396,
+        "gripper": 17.373899119295437
+      },
+      "leader_end_state": {
+        "shoulder_pan": 18.505494505494507,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.879120879120876,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": 0.3076923076923077,
+        "gripper": 17.373899119295437
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -52.65934065934066,
+        "elbow_flex": 63.120879120879124,
+        "wrist_flex": 54.81318681318681,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 15.311004784688995
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -52.65934065934066,
+        "elbow_flex": 63.120879120879124,
+        "wrist_flex": 54.81318681318681,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 15.311004784688995
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.351648
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 18.197802
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.351648
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_right_small.",
+      "recorded_at": "2026-06-24T14:33:39.405894",
+      "sample_count": 30
+    },
+    "move_forward_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -2.241758241758242,
+        "shoulder_lift": -32.35164835164835,
+        "elbow_flex": 46.637362637362635,
+        "wrist_flex": 55.78021978021978,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 20.416333066453163
+      },
+      "end_state": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -9.142857142857142,
+        "elbow_flex": 13.142857142857142,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -3.5604395604395602,
+        "gripper": 20.416333066453163
+      },
+      "target_state": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -9.142857142857142,
+        "elbow_flex": 13.142857142857142,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -3.5604395604395602,
+        "gripper": 20.416333066453163
+      },
+      "leader_start_state": {
+        "shoulder_pan": -2.241758241758242,
+        "shoulder_lift": -32.35164835164835,
+        "elbow_flex": 46.637362637362635,
+        "wrist_flex": 55.78021978021978,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 20.416333066453163
+      },
+      "leader_end_state": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -9.142857142857142,
+        "elbow_flex": 13.142857142857142,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -3.5604395604395602,
+        "gripper": 20.416333066453163
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -94.5934065934066,
+        "elbow_flex": 80.17582417582418,
+        "wrist_flex": 78.81318681318682,
+        "wrist_roll": -1.1868131868131868,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -94.5934065934066,
+        "elbow_flex": 80.17582417582418,
+        "wrist_flex": 78.81318681318682,
+        "wrist_roll": -1.1868131868131868,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -33.494505
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 23.208791
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.175824
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 3.164835
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_forward_small.",
+      "recorded_at": "2026-06-24T15:10:46.978166",
+      "sample_count": 30
+    },
+    "move_back_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 0.7472527472527473,
+        "shoulder_lift": -51.16483516483517,
+        "elbow_flex": 57.89010989010989,
+        "wrist_flex": 55.42857142857143,
+        "wrist_roll": -0.13186813186813187,
+        "gripper": 16.89351481184948
+      },
+      "end_state": {
+        "shoulder_pan": 0.6593406593406593,
+        "shoulder_lift": -60.83516483516483,
+        "elbow_flex": 59.120879120879124,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 16.813450760608486
+      },
+      "target_state": {
+        "shoulder_pan": 0.6593406593406593,
+        "shoulder_lift": -60.83516483516483,
+        "elbow_flex": 59.120879120879124,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 16.813450760608486
+      },
+      "leader_start_state": {
+        "shoulder_pan": 0.7472527472527473,
+        "shoulder_lift": -51.16483516483517,
+        "elbow_flex": 57.89010989010989,
+        "wrist_flex": 55.42857142857143,
+        "wrist_roll": -0.13186813186813187,
+        "gripper": 16.89351481184948
+      },
+      "leader_end_state": {
+        "shoulder_pan": 0.6593406593406593,
+        "shoulder_lift": -60.83516483516483,
+        "elbow_flex": 59.120879120879124,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 16.813450760608486
+      },
+      "follower_start_state": {
+        "shoulder_pan": 30.76923076923077,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.62637362637362,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 30.76923076923077,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.62637362637362,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 1.230769
+        },
+        {
+          "motor": "gripper",
+          "delta": -0.080064
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -9.67033
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 2.901099
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_back_small.",
+      "recorded_at": "2026-06-24T14:36:18.503136",
+      "sample_count": 30
+    },
+    "reach_start_pose": {
+      "enabled": true,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "deltas": [],
+      "human_note": "Recorded from leader arm for reach_start_pose.",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "start_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "end_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "target_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "leader_start_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "leader_end_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.417582417582418,
+        "shoulder_lift": -92.83516483516483,
+        "elbow_flex": 94.06593406593407,
+        "wrist_flex": 57.0989010989011,
+        "wrist_roll": 1.7142857142857142,
+        "gripper": 6.83526999316473
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.417582417582418,
+        "shoulder_lift": -92.83516483516483,
+        "elbow_flex": 94.06593406593407,
+        "wrist_flex": 57.0989010989011,
+        "wrist_roll": 1.7142857142857142,
+        "gripper": 6.83526999316473
+      },
+      "sample_count": 30,
+      "recorded_at": "2026-06-24T13:42:04.009178"
+    },
+    "move_forward_medium": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 2.4175824175824174,
+        "shoulder_lift": -46.76923076923077,
+        "elbow_flex": 42.065934065934066,
+        "wrist_flex": 68.96703296703296,
+        "wrist_roll": 0.3956043956043956,
+        "gripper": 16.493194555644518
+      },
+      "end_state": {
+        "shoulder_pan": 2.681318681318681,
+        "shoulder_lift": -9.582417582417582,
+        "elbow_flex": 13.31868131868132,
+        "wrist_flex": 69.05494505494505,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 16.493194555644518
+      },
+      "target_state": {
+        "shoulder_pan": 2.681318681318681,
+        "shoulder_lift": -9.582417582417582,
+        "elbow_flex": 13.31868131868132,
+        "wrist_flex": 69.05494505494505,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 16.493194555644518
+      },
+      "leader_start_state": {
+        "shoulder_pan": 2.4175824175824174,
+        "shoulder_lift": -46.76923076923077,
+        "elbow_flex": 42.065934065934066,
+        "wrist_flex": 68.96703296703296,
+        "wrist_roll": 0.3956043956043956,
+        "gripper": 16.493194555644518
+      },
+      "leader_end_state": {
+        "shoulder_pan": 2.681318681318681,
+        "shoulder_lift": -9.582417582417582,
+        "elbow_flex": 13.31868131868132,
+        "wrist_flex": 69.05494505494505,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 16.493194555644518
+      },
+      "follower_start_state": {
+        "shoulder_pan": 30.681318681318682,
+        "shoulder_lift": -50.46153846153846,
+        "elbow_flex": 81.67032967032966,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 30.681318681318682,
+        "shoulder_lift": -50.46153846153846,
+        "elbow_flex": 81.67032967032966,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -28.747253
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 37.186813
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.263736
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_forward_medium.",
+      "recorded_at": "2026-06-24T14:40:38.402015",
+      "sample_count": 30
+    },
+    "open_gripper": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.54945054945055,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -2.5054945054945055,
+        "gripper": 21.21697357886309
+      },
+      "end_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 59.032967032967036,
+        "wrist_roll": -2.32967032967033,
+        "gripper": 33.46677341873499
+      },
+      "target_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 59.032967032967036,
+        "wrist_roll": -2.32967032967033,
+        "gripper": 33.46677341873499
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.54945054945055,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -2.5054945054945055,
+        "gripper": 21.21697357886309
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 59.032967032967036,
+        "wrist_roll": -2.32967032967033,
+        "gripper": 33.46677341873499
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.175824
+        },
+        {
+          "motor": "gripper",
+          "delta": 12.2498
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for open_gripper.",
+      "recorded_at": "2026-06-24T15:20:07.194344",
+      "sample_count": 30
+    },
+    "close_gripper": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.8021978021978022,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 32.90632506004803
+      },
+      "end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 20.656525220176142
+      },
+      "target_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 20.656525220176142
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.8021978021978022,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 32.90632506004803
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 20.656525220176142
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "deltas": [
+        {
+          "motor": "gripper",
+          "delta": -12.2498
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for close_gripper.",
+      "recorded_at": "2026-06-24T15:20:59.712489",
+      "sample_count": 30
+    },
+    "wrist_down_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.4505494505494505,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 35.032967032967036,
+        "wrist_flex": 49.45054945054945,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 20.336269015212167
+      },
+      "end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 34.68131868131868,
+        "wrist_flex": 64.21978021978022,
+        "wrist_roll": 2.857142857142857,
+        "gripper": 20.336269015212167
+      },
+      "target_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 34.68131868131868,
+        "wrist_flex": 64.21978021978022,
+        "wrist_roll": 2.857142857142857,
+        "gripper": 20.336269015212167
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.4505494505494505,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 35.032967032967036,
+        "wrist_flex": 49.45054945054945,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 20.336269015212167
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 34.68131868131868,
+        "wrist_flex": 64.21978021978022,
+        "wrist_roll": 2.857142857142857,
+        "gripper": 20.336269015212167
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.351648
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 14.769231
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_down_small.",
+      "recorded_at": "2026-06-24T15:26:10.094542",
+      "sample_count": 30
+    },
+    "wrist_up_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 2.065934065934066,
+        "shoulder_lift": -41.934065934065934,
+        "elbow_flex": 42.94505494505494,
+        "wrist_flex": 58.065934065934066,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.816653322658127
+      },
+      "end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -42.1978021978022,
+        "elbow_flex": 42.857142857142854,
+        "wrist_flex": 40.13186813186813,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.576461168935147
+      },
+      "target_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -42.1978021978022,
+        "elbow_flex": 42.857142857142854,
+        "wrist_flex": 40.13186813186813,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.576461168935147
+      },
+      "leader_start_state": {
+        "shoulder_pan": 2.065934065934066,
+        "shoulder_lift": -41.934065934065934,
+        "elbow_flex": 42.94505494505494,
+        "wrist_flex": 58.065934065934066,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.816653322658127
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -42.1978021978022,
+        "elbow_flex": 42.857142857142854,
+        "wrist_flex": 40.13186813186813,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.576461168935147
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "gripper",
+          "delta": -0.240192
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -0.263736
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.351648
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -17.934066
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_up_small.",
+      "recorded_at": "2026-06-24T15:26:57.087165",
+      "sample_count": 30
+    },
+    "wrist_roll_left_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -0.13186813186813187,
+        "shoulder_lift": -31.560439560439562,
+        "elbow_flex": 29.142857142857142,
+        "wrist_flex": 61.23076923076923,
+        "wrist_roll": -9.802197802197803,
+        "gripper": 20.336269015212167
+      },
+      "end_state": {
+        "shoulder_pan": -0.6593406593406593,
+        "shoulder_lift": -30.945054945054945,
+        "elbow_flex": 29.23076923076923,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": -38.9010989010989,
+        "gripper": 20.336269015212167
+      },
+      "target_state": {
+        "shoulder_pan": -0.6593406593406593,
+        "shoulder_lift": -30.945054945054945,
+        "elbow_flex": 29.23076923076923,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": -38.9010989010989,
+        "gripper": 20.336269015212167
+      },
+      "leader_start_state": {
+        "shoulder_pan": -0.13186813186813187,
+        "shoulder_lift": -31.560439560439562,
+        "elbow_flex": 29.142857142857142,
+        "wrist_flex": 61.23076923076923,
+        "wrist_roll": -9.802197802197803,
+        "gripper": 20.336269015212167
+      },
+      "leader_end_state": {
+        "shoulder_pan": -0.6593406593406593,
+        "shoulder_lift": -30.945054945054945,
+        "elbow_flex": 29.23076923076923,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": -38.9010989010989,
+        "gripper": 20.336269015212167
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.615385
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.527473
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -29.098901
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_roll_left_small.",
+      "recorded_at": "2026-06-24T15:28:13.390831",
+      "sample_count": 30
+    },
+    "wrist_roll_right_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -5.4945054945054945,
+        "shoulder_lift": -38.505494505494504,
+        "elbow_flex": 33.714285714285715,
+        "wrist_flex": 63.07692307692308,
+        "wrist_roll": -1.7142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "end_state": {
+        "shoulder_pan": -5.582417582417582,
+        "shoulder_lift": -38.417582417582416,
+        "elbow_flex": 33.89010989010989,
+        "wrist_flex": 63.16483516483517,
+        "wrist_roll": 29.142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "target_state": {
+        "shoulder_pan": -5.582417582417582,
+        "shoulder_lift": -38.417582417582416,
+        "elbow_flex": 33.89010989010989,
+        "wrist_flex": 63.16483516483517,
+        "wrist_roll": 29.142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "leader_start_state": {
+        "shoulder_pan": -5.4945054945054945,
+        "shoulder_lift": -38.505494505494504,
+        "elbow_flex": 33.714285714285715,
+        "wrist_flex": 63.07692307692308,
+        "wrist_roll": -1.7142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "leader_end_state": {
+        "shoulder_pan": -5.582417582417582,
+        "shoulder_lift": -38.417582417582416,
+        "elbow_flex": 33.89010989010989,
+        "wrist_flex": 63.16483516483517,
+        "wrist_roll": 29.142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.175824
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.087912
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 30.857143
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_roll_right_small.",
+      "recorded_at": "2026-06-24T15:28:52.660189",
+      "sample_count": 30
+    },
+    "lift_after_grasp": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -6.1098901098901095,
+        "shoulder_lift": 26.9010989010989,
+        "elbow_flex": -7.956043956043956,
+        "wrist_flex": 84.87912087912088,
+        "wrist_roll": -3.912087912087912,
+        "gripper": 1.2810248198558847
+      },
+      "end_state": {
+        "shoulder_pan": -5.670329670329671,
+        "shoulder_lift": -4.571428571428571,
+        "elbow_flex": -8.043956043956044,
+        "wrist_flex": 97.18681318681318,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 0.8807045636509208
+      },
+      "target_state": {
+        "shoulder_pan": -5.670329670329671,
+        "shoulder_lift": -4.571428571428571,
+        "elbow_flex": -8.043956043956044,
+        "wrist_flex": 97.18681318681318,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 0.8807045636509208
+      },
+      "leader_start_state": {
+        "shoulder_pan": -6.1098901098901095,
+        "shoulder_lift": 26.9010989010989,
+        "elbow_flex": -7.956043956043956,
+        "wrist_flex": 84.87912087912088,
+        "wrist_roll": -3.912087912087912,
+        "gripper": 1.2810248198558847
+      },
+      "leader_end_state": {
+        "shoulder_pan": -5.670329670329671,
+        "shoulder_lift": -4.571428571428571,
+        "elbow_flex": -8.043956043956044,
+        "wrist_flex": 97.18681318681318,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 0.8807045636509208
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.208791208791209,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 68.92307692307692,
+        "wrist_flex": 51.2967032967033,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 15.174299384825702
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.208791208791209,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 68.92307692307692,
+        "wrist_flex": 51.2967032967033,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 15.174299384825702
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "gripper",
+          "delta": -0.40032
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -31.472527
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.43956
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 12.307692
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.263736
+        }
+      ],
+      "human_note": "Recorded from leader arm for lift_after_grasp.",
+      "recorded_at": "2026-06-24T15:34:12.095919",
+      "sample_count": 30
+    },
+    "lift_after_grasp_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 17.054945054945055,
+        "elbow_flex": 14.461538461538462,
+        "wrist_flex": 55.34065934065934,
+        "wrist_roll": -0.8351648351648352,
+        "gripper": 0.5604483586869495
+      },
+      "end_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 4.571428571428571,
+        "elbow_flex": 13.67032967032967,
+        "wrist_flex": 62.1978021978022,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 0.5604483586869495
+      },
+      "target_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 4.571428571428571,
+        "elbow_flex": 13.67032967032967,
+        "wrist_flex": 62.1978021978022,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 0.5604483586869495
+      },
+      "leader_start_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 17.054945054945055,
+        "elbow_flex": 14.461538461538462,
+        "wrist_flex": 55.34065934065934,
+        "wrist_roll": -0.8351648351648352,
+        "gripper": 0.5604483586869495
+      },
+      "leader_end_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 4.571428571428571,
+        "elbow_flex": 13.67032967032967,
+        "wrist_flex": 62.1978021978022,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 0.5604483586869495
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.2967032967032965,
+        "shoulder_lift": -96.96703296703296,
+        "elbow_flex": 69.0989010989011,
+        "wrist_flex": 75.38461538461539,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 14.832535885167463
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.2967032967032965,
+        "shoulder_lift": -96.96703296703296,
+        "elbow_flex": 69.0989010989011,
+        "wrist_flex": 75.38461538461539,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 14.832535885167463
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.791209
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -12.483516
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 6.857143
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.351648
+        }
+      ],
+      "human_note": "Recorded from leader arm for lift_after_grasp_small.",
+      "recorded_at": "2026-06-24T15:36:53.605036",
+      "sample_count": 30
+    },
+    "reach_start_pose_v2": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 3.2967032967032965,
+        "shoulder_lift": -88.08791208791209,
+        "elbow_flex": 61.40659340659341,
+        "wrist_flex": 72.3956043956044,
+        "wrist_roll": 3.5604395604395602,
+        "gripper": 17.614091273018413
+      },
+      "end_state": {
+        "shoulder_pan": 3.4725274725274726,
+        "shoulder_lift": -1.4945054945054945,
+        "elbow_flex": -27.64835164835165,
+        "wrist_flex": 57.362637362637365,
+        "wrist_roll": 3.120879120879121,
+        "gripper": 17.614091273018413
+      },
+      "target_state": {
+        "shoulder_pan": 3.4725274725274726,
+        "shoulder_lift": -1.4945054945054945,
+        "elbow_flex": -27.64835164835165,
+        "wrist_flex": 57.362637362637365,
+        "wrist_roll": 3.120879120879121,
+        "gripper": 17.614091273018413
+      },
+      "leader_start_state": {
+        "shoulder_pan": 3.2967032967032965,
+        "shoulder_lift": -88.08791208791209,
+        "elbow_flex": 61.40659340659341,
+        "wrist_flex": 72.3956043956044,
+        "wrist_roll": 3.5604395604395602,
+        "gripper": 17.614091273018413
+      },
+      "leader_end_state": {
+        "shoulder_pan": 3.4725274725274726,
+        "shoulder_lift": -1.4945054945054945,
+        "elbow_flex": -27.64835164835165,
+        "wrist_flex": 57.362637362637365,
+        "wrist_roll": 3.120879120879121,
+        "gripper": 17.614091273018413
+      },
+      "follower_start_state": {
+        "shoulder_pan": 1.2307692307692308,
+        "shoulder_lift": -29.978021978021978,
+        "elbow_flex": 69.71428571428571,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": -1.5384615384615385,
+        "gripper": 17.361585782638414
+      },
+      "follower_end_state": {
+        "shoulder_pan": 1.2307692307692308,
+        "shoulder_lift": -29.978021978021978,
+        "elbow_flex": 69.71428571428571,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": -1.5384615384615385,
+        "gripper": 17.361585782638414
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -89.054945
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 86.593407
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.175824
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -15.032967
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.43956
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_start_pose_v2.",
+      "recorded_at": "2026-06-26T16:59:02.078637",
+      "sample_count": 30
+    },
+    "reach_start_pose_v3": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -51.07692307692308,
+        "elbow_flex": 37.67032967032967,
+        "wrist_flex": 67.2967032967033,
+        "wrist_roll": 1.010989010989011,
+        "gripper": 17.7742193755004
+      },
+      "end_state": {
+        "shoulder_pan": 8.395604395604396,
+        "shoulder_lift": -40.527472527472526,
+        "elbow_flex": 9.274725274725276,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": 0.6593406593406593,
+        "gripper": 18.254603682946357
+      },
+      "target_state": {
+        "shoulder_pan": 8.395604395604396,
+        "shoulder_lift": -40.527472527472526,
+        "elbow_flex": 9.274725274725276,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": 0.6593406593406593,
+        "gripper": 18.254603682946357
+      },
+      "leader_start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -51.07692307692308,
+        "elbow_flex": 37.67032967032967,
+        "wrist_flex": 67.2967032967033,
+        "wrist_roll": 1.010989010989011,
+        "gripper": 17.7742193755004
+      },
+      "leader_end_state": {
+        "shoulder_pan": 8.395604395604396,
+        "shoulder_lift": -40.527472527472526,
+        "elbow_flex": 9.274725274725276,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": 0.6593406593406593,
+        "gripper": 18.254603682946357
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -28.395604
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.480384
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 10.549451
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.175824
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -6.505495
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.351648
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_start_pose_v3.",
+      "recorded_at": "2026-06-26T17:03:39.857369",
+      "sample_count": 29
+    },
+    "reach_mid_pose": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -104.52747252747253,
+        "elbow_flex": 76.0,
+        "wrist_flex": 70.72527472527473,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.69415532425941
+      },
+      "end_state": {
+        "shoulder_pan": 8.923076923076923,
+        "shoulder_lift": -52.043956043956044,
+        "elbow_flex": 34.15384615384615,
+        "wrist_flex": 69.93406593406593,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.854283426741393
+      },
+      "target_state": {
+        "shoulder_pan": 8.923076923076923,
+        "shoulder_lift": -52.043956043956044,
+        "elbow_flex": 34.15384615384615,
+        "wrist_flex": 69.93406593406593,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.854283426741393
+      },
+      "leader_start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -104.52747252747253,
+        "elbow_flex": 76.0,
+        "wrist_flex": 70.72527472527473,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.69415532425941
+      },
+      "leader_end_state": {
+        "shoulder_pan": 8.923076923076923,
+        "shoulder_lift": -52.043956043956044,
+        "elbow_flex": 34.15384615384615,
+        "wrist_flex": 69.93406593406593,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.854283426741393
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -41.846154
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.160128
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 52.483516
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.703297
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.791209
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_mid_pose.",
+      "recorded_at": "2026-06-26T17:03:31.884489",
+      "sample_count": 30
+    },
+    "move_forward_tiny": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.098901098901099,
+        "shoulder_lift": -24.791208791208792,
+        "elbow_flex": 1.7142857142857142,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -0.3516483516483517,
+        "elbow_flex": -27.384615384615383,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "target_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -0.3516483516483517,
+        "elbow_flex": -27.384615384615383,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.098901098901099,
+        "shoulder_lift": -24.791208791208792,
+        "elbow_flex": 1.7142857142857142,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -0.3516483516483517,
+        "elbow_flex": -27.384615384615383,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "follower_start_state": {
+        "shoulder_pan": 8.43956043956044,
+        "shoulder_lift": -92.57142857142857,
+        "elbow_flex": 97.14285714285714,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 18.045112781954884
+      },
+      "follower_end_state": {
+        "shoulder_pan": 8.43956043956044,
+        "shoulder_lift": -92.57142857142857,
+        "elbow_flex": 97.14285714285714,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 18.045112781954884
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -29.098901
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 24.43956
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.263736
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_forward_tiny.",
+      "recorded_at": "2026-06-26T17:21:40.666574",
+      "sample_count": 30
+    },
+    "reach_start_pose_pen_v1": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.021978021978022,
+        "elbow_flex": 11.428571428571429,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "end_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.10989010989011,
+        "elbow_flex": 11.340659340659341,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "target_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.10989010989011,
+        "elbow_flex": 11.340659340659341,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "leader_start_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.021978021978022,
+        "elbow_flex": 11.428571428571429,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "leader_end_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.10989010989011,
+        "elbow_flex": 11.340659340659341,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "follower_start_state": {
+        "shoulder_pan": -1.2747252747252746,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 21.142857142857142,
+        "wrist_flex": 69.58241758241758,
+        "wrist_roll": -2.241758241758242,
+        "gripper": 26.217440543601363
+      },
+      "follower_end_state": {
+        "shoulder_pan": -1.2747252747252746,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 21.142857142857142,
+        "wrist_flex": 69.58241758241758,
+        "wrist_roll": -2.241758241758242,
+        "gripper": 26.217440543601363
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_start_pose_pen_v1.",
+      "recorded_at": "2026-07-01T13:38:21.614558",
+      "sample_count": 30
+    },
+    "grasp_open_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 10.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -6.637362637362638,
+        "shoulder_lift": -2.4615384615384617,
+        "elbow_flex": 51.20879120879121,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 0.5604483586869495
+      },
+      "end_state": {
+        "shoulder_pan": -8.307692307692308,
+        "shoulder_lift": -2.3736263736263736,
+        "elbow_flex": 51.2967032967033,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 44.435548438751
+      },
+      "target_state": {
+        "shoulder_pan": -8.307692307692308,
+        "shoulder_lift": -2.3736263736263736,
+        "elbow_flex": 51.2967032967033,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 44.435548438751
+      },
+      "leader_start_state": {
+        "shoulder_pan": -6.637362637362638,
+        "shoulder_lift": -2.4615384615384617,
+        "elbow_flex": 51.20879120879121,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 0.5604483586869495
+      },
+      "leader_end_state": {
+        "shoulder_pan": -8.307692307692308,
+        "shoulder_lift": -2.3736263736263736,
+        "elbow_flex": 51.2967032967033,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 44.435548438751
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 20.65934065934066,
+        "elbow_flex": -34.81318681318681,
+        "wrist_flex": 78.54945054945055,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.088174982911823
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 21.186813186813186,
+        "elbow_flex": -34.46153846153846,
+        "wrist_flex": 78.54945054945055,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 58.09979494190021
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.351648
+        },
+        {
+          "motor": "gripper",
+          "delta": 41.01162
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.527473
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_open_v1.",
+      "recorded_at": "2026-07-13T16:28:12.346593",
+      "sample_count": 94,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "gripper"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_small_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 10.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -11.384615384615385,
+        "shoulder_lift": 2.8131868131868134,
+        "elbow_flex": -10.945054945054945,
+        "wrist_flex": 90.85714285714286,
+        "wrist_roll": -1.4505494505494505,
+        "gripper": 42.43394715772618
+      },
+      "end_state": {
+        "shoulder_pan": -13.31868131868132,
+        "shoulder_lift": 2.10989010989011,
+        "elbow_flex": 41.53846153846154,
+        "wrist_flex": 69.4065934065934,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 42.43394715772618
+      },
+      "target_state": {
+        "shoulder_pan": -13.31868131868132,
+        "shoulder_lift": 2.10989010989011,
+        "elbow_flex": 41.53846153846154,
+        "wrist_flex": 69.4065934065934,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 42.43394715772618
+      },
+      "leader_start_state": {
+        "shoulder_pan": -11.384615384615385,
+        "shoulder_lift": 2.8131868131868134,
+        "elbow_flex": -10.945054945054945,
+        "wrist_flex": 90.85714285714286,
+        "wrist_roll": -1.4505494505494505,
+        "gripper": 42.43394715772618
+      },
+      "leader_end_state": {
+        "shoulder_pan": -13.31868131868132,
+        "shoulder_lift": 2.10989010989011,
+        "elbow_flex": 41.53846153846154,
+        "wrist_flex": 69.4065934065934,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 42.43394715772618
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.6153846153846154,
+        "shoulder_lift": 21.89010989010989,
+        "elbow_flex": -34.10989010989011,
+        "wrist_flex": 78.28571428571429,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 57.552973342447025
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.6153846153846154,
+        "shoulder_lift": 21.626373626373628,
+        "elbow_flex": 18.46153846153846,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 57.552973342447025
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 52.571429
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -0.263736
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -19.956044
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_small_v1.",
+      "recorded_at": "2026-07-13T16:48:44.500368",
+      "sample_count": 94,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_close_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 5.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -18.153846153846153,
+        "shoulder_lift": 5.362637362637362,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 75.90072057646117
+      },
+      "end_state": {
+        "shoulder_pan": -18.32967032967033,
+        "shoulder_lift": 5.450549450549451,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 37.469975980784625
+      },
+      "target_state": {
+        "shoulder_pan": -18.32967032967033,
+        "shoulder_lift": 5.450549450549451,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 37.469975980784625
+      },
+      "leader_start_state": {
+        "shoulder_pan": -18.153846153846153,
+        "shoulder_lift": 5.362637362637362,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 75.90072057646117
+      },
+      "leader_end_state": {
+        "shoulder_pan": -18.32967032967033,
+        "shoulder_lift": 5.450549450549451,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 37.469975980784625
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 31.208791208791208,
+        "elbow_flex": 4.65934065934066,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": 0.9230769230769231,
+        "gripper": 58.783321941216684
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 31.208791208791208,
+        "elbow_flex": 3.868131868131868,
+        "wrist_flex": 71.86813186813187,
+        "wrist_roll": 0.9230769230769231,
+        "gripper": 27.8879015721121
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.791209
+        },
+        {
+          "motor": "gripper",
+          "delta": -30.89542
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_close_v1.",
+      "recorded_at": "2026-07-13T17:28:45.756317",
+      "sample_count": 48,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "gripper"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_stage1_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 10.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -21.494505494505493,
+        "shoulder_lift": -14.68131868131868,
+        "elbow_flex": 20.0,
+        "wrist_flex": 53.40659340659341,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.653322658126502
+      },
+      "end_state": {
+        "shoulder_pan": -21.582417582417584,
+        "shoulder_lift": -14.593406593406593,
+        "elbow_flex": 19.824175824175825,
+        "wrist_flex": 91.56043956043956,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.733386709367494
+      },
+      "target_state": {
+        "shoulder_pan": -21.582417582417584,
+        "shoulder_lift": -14.593406593406593,
+        "elbow_flex": 19.824175824175825,
+        "wrist_flex": 91.56043956043956,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.733386709367494
+      },
+      "leader_start_state": {
+        "shoulder_pan": -21.494505494505493,
+        "shoulder_lift": -14.68131868131868,
+        "elbow_flex": 20.0,
+        "wrist_flex": 53.40659340659341,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.653322658126502
+      },
+      "leader_end_state": {
+        "shoulder_pan": -21.582417582417584,
+        "shoulder_lift": -14.593406593406593,
+        "elbow_flex": 19.824175824175825,
+        "wrist_flex": 91.56043956043956,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.733386709367494
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.7032967032967034,
+        "shoulder_lift": 23.824175824175825,
+        "elbow_flex": -33.582417582417584,
+        "wrist_flex": 78.1978021978022,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 57.34791524265208
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.7032967032967034,
+        "shoulder_lift": 24.703296703296704,
+        "elbow_flex": -33.23076923076923,
+        "wrist_flex": 94.02197802197803,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 57.34791524265208
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.351648
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.879121
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 15.824176
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_stage1_v1.",
+      "recorded_at": "2026-07-13T17:07:14.439187",
+      "sample_count": 94,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_stage2_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 6.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -18.857142857142858,
+        "shoulder_lift": 1.1428571428571428,
+        "elbow_flex": -2.065934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 8.246597277822259
+      },
+      "end_state": {
+        "shoulder_pan": -18.945054945054945,
+        "shoulder_lift": 1.3186813186813187,
+        "elbow_flex": 24.65934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.6593406593406593,
+        "gripper": 8.486789431545235
+      },
+      "target_state": {
+        "shoulder_pan": -18.945054945054945,
+        "shoulder_lift": 1.3186813186813187,
+        "elbow_flex": 24.65934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.6593406593406593,
+        "gripper": 8.486789431545235
+      },
+      "leader_start_state": {
+        "shoulder_pan": -18.857142857142858,
+        "shoulder_lift": 1.1428571428571428,
+        "elbow_flex": -2.065934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 8.246597277822259
+      },
+      "leader_end_state": {
+        "shoulder_pan": -18.945054945054945,
+        "shoulder_lift": 1.3186813186813187,
+        "elbow_flex": 24.65934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.6593406593406593,
+        "gripper": 8.486789431545235
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.3516483516483517,
+        "shoulder_lift": 26.021978021978022,
+        "elbow_flex": -32.879120879120876,
+        "wrist_flex": 92.79120879120879,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 58.236500341763495
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.3516483516483517,
+        "shoulder_lift": 26.9010989010989,
+        "elbow_flex": -6.153846153846154,
+        "wrist_flex": 92.61538461538461,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 58.236500341763495
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 26.725275
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.879121
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.175824
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.351648
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_stage2_v1.",
+      "recorded_at": "2026-07-13T17:19:14.335814",
+      "sample_count": 57,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_stage3_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 6.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -18.417582417582416,
+        "shoulder_lift": 3.1648351648351647,
+        "elbow_flex": 37.84615384615385,
+        "wrist_flex": 74.15384615384616,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 26.10088070456365
+      },
+      "end_state": {
+        "shoulder_pan": -19.384615384615383,
+        "shoulder_lift": 3.6923076923076925,
+        "elbow_flex": 51.032967032967036,
+        "wrist_flex": 53.582417582417584,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 26.501200960768617
+      },
+      "target_state": {
+        "shoulder_pan": -19.384615384615383,
+        "shoulder_lift": 3.6923076923076925,
+        "elbow_flex": 51.032967032967036,
+        "wrist_flex": 53.582417582417584,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 26.501200960768617
+      },
+      "leader_start_state": {
+        "shoulder_pan": -18.417582417582416,
+        "shoulder_lift": 3.1648351648351647,
+        "elbow_flex": 37.84615384615385,
+        "wrist_flex": 74.15384615384616,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 26.10088070456365
+      },
+      "leader_end_state": {
+        "shoulder_pan": -19.384615384615383,
+        "shoulder_lift": 3.6923076923076925,
+        "elbow_flex": 51.032967032967036,
+        "wrist_flex": 53.582417582417584,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 26.501200960768617
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.26373626373626374,
+        "shoulder_lift": 28.307692307692307,
+        "elbow_flex": -5.450549450549451,
+        "wrist_flex": 92.61538461538461,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 58.236500341763495
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.3516483516483517,
+        "shoulder_lift": 28.923076923076923,
+        "elbow_flex": 7.912087912087912,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 58.44155844155844
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 13.362637
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.205058
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.615385
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -20.659341
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_stage3_v1.",
+      "recorded_at": "2026-07-13T17:27:00.730261",
+      "sample_count": 57,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    }
+  },
+  "primitives": {
+    "move_left_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -4.615384615384615,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.18681318681319,
+        "wrist_flex": 61.142857142857146,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 17.293835068054445
+      },
+      "end_state": {
+        "shoulder_pan": -15.340659340659341,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.0989010989011,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 17.373899119295437
+      },
+      "target_state": {
+        "shoulder_pan": -15.340659340659341,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.0989010989011,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 17.373899119295437
+      },
+      "leader_start_state": {
+        "shoulder_pan": -4.615384615384615,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.18681318681319,
+        "wrist_flex": 61.142857142857146,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 17.293835068054445
+      },
+      "leader_end_state": {
+        "shoulder_pan": -15.340659340659341,
+        "shoulder_lift": -49.67032967032967,
+        "elbow_flex": 49.0989010989011,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 17.373899119295437
+      },
+      "follower_start_state": {
+        "shoulder_pan": 36.92307692307692,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.89010989010988,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 36.92307692307692,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.89010989010988,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.080064
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -10.725275
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.351648
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_left_small.",
+      "recorded_at": "2026-06-24T14:35:34.743390",
+      "sample_count": 30
+    },
+    "move_right_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 0.3076923076923077,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.527472527472526,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": -0.04395604395604396,
+        "gripper": 17.373899119295437
+      },
+      "end_state": {
+        "shoulder_pan": 18.505494505494507,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.879120879120876,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": 0.3076923076923077,
+        "gripper": 17.373899119295437
+      },
+      "target_state": {
+        "shoulder_pan": 18.505494505494507,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.879120879120876,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": 0.3076923076923077,
+        "gripper": 17.373899119295437
+      },
+      "leader_start_state": {
+        "shoulder_pan": 0.3076923076923077,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.527472527472526,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": -0.04395604395604396,
+        "gripper": 17.373899119295437
+      },
+      "leader_end_state": {
+        "shoulder_pan": 18.505494505494507,
+        "shoulder_lift": -56.43956043956044,
+        "elbow_flex": 44.879120879120876,
+        "wrist_flex": 66.15384615384616,
+        "wrist_roll": 0.3076923076923077,
+        "gripper": 17.373899119295437
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -52.65934065934066,
+        "elbow_flex": 63.120879120879124,
+        "wrist_flex": 54.81318681318681,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 15.311004784688995
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -52.65934065934066,
+        "elbow_flex": 63.120879120879124,
+        "wrist_flex": 54.81318681318681,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 15.311004784688995
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.351648
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 18.197802
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.351648
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_right_small.",
+      "recorded_at": "2026-06-24T14:33:39.405894",
+      "sample_count": 30
+    },
+    "move_forward_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -2.241758241758242,
+        "shoulder_lift": -32.35164835164835,
+        "elbow_flex": 46.637362637362635,
+        "wrist_flex": 55.78021978021978,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 20.416333066453163
+      },
+      "end_state": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -9.142857142857142,
+        "elbow_flex": 13.142857142857142,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -3.5604395604395602,
+        "gripper": 20.416333066453163
+      },
+      "target_state": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -9.142857142857142,
+        "elbow_flex": 13.142857142857142,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -3.5604395604395602,
+        "gripper": 20.416333066453163
+      },
+      "leader_start_state": {
+        "shoulder_pan": -2.241758241758242,
+        "shoulder_lift": -32.35164835164835,
+        "elbow_flex": 46.637362637362635,
+        "wrist_flex": 55.78021978021978,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 20.416333066453163
+      },
+      "leader_end_state": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -9.142857142857142,
+        "elbow_flex": 13.142857142857142,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -3.5604395604395602,
+        "gripper": 20.416333066453163
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -94.5934065934066,
+        "elbow_flex": 80.17582417582418,
+        "wrist_flex": 78.81318681318682,
+        "wrist_roll": -1.1868131868131868,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -94.5934065934066,
+        "elbow_flex": 80.17582417582418,
+        "wrist_flex": 78.81318681318682,
+        "wrist_roll": -1.1868131868131868,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -33.494505
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 23.208791
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.175824
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 3.164835
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_forward_small.",
+      "recorded_at": "2026-06-24T15:10:46.978166",
+      "sample_count": 30
+    },
+    "move_back_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 0.7472527472527473,
+        "shoulder_lift": -51.16483516483517,
+        "elbow_flex": 57.89010989010989,
+        "wrist_flex": 55.42857142857143,
+        "wrist_roll": -0.13186813186813187,
+        "gripper": 16.89351481184948
+      },
+      "end_state": {
+        "shoulder_pan": 0.6593406593406593,
+        "shoulder_lift": -60.83516483516483,
+        "elbow_flex": 59.120879120879124,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 16.813450760608486
+      },
+      "target_state": {
+        "shoulder_pan": 0.6593406593406593,
+        "shoulder_lift": -60.83516483516483,
+        "elbow_flex": 59.120879120879124,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 16.813450760608486
+      },
+      "leader_start_state": {
+        "shoulder_pan": 0.7472527472527473,
+        "shoulder_lift": -51.16483516483517,
+        "elbow_flex": 57.89010989010989,
+        "wrist_flex": 55.42857142857143,
+        "wrist_roll": -0.13186813186813187,
+        "gripper": 16.89351481184948
+      },
+      "leader_end_state": {
+        "shoulder_pan": 0.6593406593406593,
+        "shoulder_lift": -60.83516483516483,
+        "elbow_flex": 59.120879120879124,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": -0.3076923076923077,
+        "gripper": 16.813450760608486
+      },
+      "follower_start_state": {
+        "shoulder_pan": 30.76923076923077,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.62637362637362,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 30.76923076923077,
+        "shoulder_lift": -54.32967032967033,
+        "elbow_flex": 85.62637362637362,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 1.230769
+        },
+        {
+          "motor": "gripper",
+          "delta": -0.080064
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -9.67033
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 2.901099
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_back_small.",
+      "recorded_at": "2026-06-24T14:36:18.503136",
+      "sample_count": 30
+    },
+    "reach_start_pose": {
+      "enabled": true,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "deltas": [],
+      "human_note": "Recorded from leader arm for reach_start_pose.",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "start_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "end_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "target_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "leader_start_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "leader_end_state": {
+        "shoulder_pan": 7.428571428571429,
+        "shoulder_lift": -41.75824175824176,
+        "elbow_flex": 49.8021978021978,
+        "wrist_flex": 54.10989010989011,
+        "wrist_roll": -0.7472527472527473,
+        "gripper": 15.692554043234589
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.417582417582418,
+        "shoulder_lift": -92.83516483516483,
+        "elbow_flex": 94.06593406593407,
+        "wrist_flex": 57.0989010989011,
+        "wrist_roll": 1.7142857142857142,
+        "gripper": 6.83526999316473
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.417582417582418,
+        "shoulder_lift": -92.83516483516483,
+        "elbow_flex": 94.06593406593407,
+        "wrist_flex": 57.0989010989011,
+        "wrist_roll": 1.7142857142857142,
+        "gripper": 6.83526999316473
+      },
+      "sample_count": 30,
+      "recorded_at": "2026-06-24T13:42:04.009178"
+    },
+    "move_forward_medium": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 2.4175824175824174,
+        "shoulder_lift": -46.76923076923077,
+        "elbow_flex": 42.065934065934066,
+        "wrist_flex": 68.96703296703296,
+        "wrist_roll": 0.3956043956043956,
+        "gripper": 16.493194555644518
+      },
+      "end_state": {
+        "shoulder_pan": 2.681318681318681,
+        "shoulder_lift": -9.582417582417582,
+        "elbow_flex": 13.31868131868132,
+        "wrist_flex": 69.05494505494505,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 16.493194555644518
+      },
+      "target_state": {
+        "shoulder_pan": 2.681318681318681,
+        "shoulder_lift": -9.582417582417582,
+        "elbow_flex": 13.31868131868132,
+        "wrist_flex": 69.05494505494505,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 16.493194555644518
+      },
+      "leader_start_state": {
+        "shoulder_pan": 2.4175824175824174,
+        "shoulder_lift": -46.76923076923077,
+        "elbow_flex": 42.065934065934066,
+        "wrist_flex": 68.96703296703296,
+        "wrist_roll": 0.3956043956043956,
+        "gripper": 16.493194555644518
+      },
+      "leader_end_state": {
+        "shoulder_pan": 2.681318681318681,
+        "shoulder_lift": -9.582417582417582,
+        "elbow_flex": 13.31868131868132,
+        "wrist_flex": 69.05494505494505,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 16.493194555644518
+      },
+      "follower_start_state": {
+        "shoulder_pan": 30.681318681318682,
+        "shoulder_lift": -50.46153846153846,
+        "elbow_flex": 81.67032967032966,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "follower_end_state": {
+        "shoulder_pan": 30.681318681318682,
+        "shoulder_lift": -50.46153846153846,
+        "elbow_flex": 81.67032967032966,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 15.379357484620643
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -28.747253
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 37.186813
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.263736
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_forward_medium.",
+      "recorded_at": "2026-06-24T14:40:38.402015",
+      "sample_count": 30
+    },
+    "open_gripper": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.54945054945055,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -2.5054945054945055,
+        "gripper": 21.21697357886309
+      },
+      "end_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 59.032967032967036,
+        "wrist_roll": -2.32967032967033,
+        "gripper": 33.46677341873499
+      },
+      "target_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 59.032967032967036,
+        "wrist_roll": -2.32967032967033,
+        "gripper": 33.46677341873499
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.54945054945055,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -2.5054945054945055,
+        "gripper": 21.21697357886309
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.010989010989011,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 59.032967032967036,
+        "wrist_roll": -2.32967032967033,
+        "gripper": 33.46677341873499
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.175824
+        },
+        {
+          "motor": "gripper",
+          "delta": 12.2498
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for open_gripper.",
+      "recorded_at": "2026-06-24T15:20:07.194344",
+      "sample_count": 30
+    },
+    "close_gripper": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.8021978021978022,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 32.90632506004803
+      },
+      "end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 20.656525220176142
+      },
+      "target_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 20.656525220176142
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.8021978021978022,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 32.90632506004803
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -105.31868131868131,
+        "elbow_flex": 94.72527472527473,
+        "wrist_flex": 58.94505494505494,
+        "wrist_roll": -1.978021978021978,
+        "gripper": 20.656525220176142
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.736263736263736,
+        "shoulder_lift": -97.23076923076923,
+        "elbow_flex": 94.41758241758242,
+        "wrist_flex": 51.91208791208791,
+        "wrist_roll": -10.505494505494505,
+        "gripper": 0.7518796992481203
+      },
+      "deltas": [
+        {
+          "motor": "gripper",
+          "delta": -12.2498
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for close_gripper.",
+      "recorded_at": "2026-06-24T15:20:59.712489",
+      "sample_count": 30
+    },
+    "wrist_down_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.4505494505494505,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 35.032967032967036,
+        "wrist_flex": 49.45054945054945,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 20.336269015212167
+      },
+      "end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 34.68131868131868,
+        "wrist_flex": 64.21978021978022,
+        "wrist_roll": 2.857142857142857,
+        "gripper": 20.336269015212167
+      },
+      "target_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 34.68131868131868,
+        "wrist_flex": 64.21978021978022,
+        "wrist_roll": 2.857142857142857,
+        "gripper": 20.336269015212167
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.4505494505494505,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 35.032967032967036,
+        "wrist_flex": 49.45054945054945,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 20.336269015212167
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -34.989010989010985,
+        "elbow_flex": 34.68131868131868,
+        "wrist_flex": 64.21978021978022,
+        "wrist_roll": 2.857142857142857,
+        "gripper": 20.336269015212167
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.351648
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 14.769231
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.175824
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_down_small.",
+      "recorded_at": "2026-06-24T15:26:10.094542",
+      "sample_count": 30
+    },
+    "wrist_up_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 2.065934065934066,
+        "shoulder_lift": -41.934065934065934,
+        "elbow_flex": 42.94505494505494,
+        "wrist_flex": 58.065934065934066,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.816653322658127
+      },
+      "end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -42.1978021978022,
+        "elbow_flex": 42.857142857142854,
+        "wrist_flex": 40.13186813186813,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.576461168935147
+      },
+      "target_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -42.1978021978022,
+        "elbow_flex": 42.857142857142854,
+        "wrist_flex": 40.13186813186813,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.576461168935147
+      },
+      "leader_start_state": {
+        "shoulder_pan": 2.065934065934066,
+        "shoulder_lift": -41.934065934065934,
+        "elbow_flex": 42.94505494505494,
+        "wrist_flex": 58.065934065934066,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.816653322658127
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.7142857142857142,
+        "shoulder_lift": -42.1978021978022,
+        "elbow_flex": 42.857142857142854,
+        "wrist_flex": 40.13186813186813,
+        "wrist_roll": 0.5714285714285714,
+        "gripper": 20.576461168935147
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "gripper",
+          "delta": -0.240192
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -0.263736
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.351648
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -17.934066
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_up_small.",
+      "recorded_at": "2026-06-24T15:26:57.087165",
+      "sample_count": 30
+    },
+    "wrist_roll_left_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -0.13186813186813187,
+        "shoulder_lift": -31.560439560439562,
+        "elbow_flex": 29.142857142857142,
+        "wrist_flex": 61.23076923076923,
+        "wrist_roll": -9.802197802197803,
+        "gripper": 20.336269015212167
+      },
+      "end_state": {
+        "shoulder_pan": -0.6593406593406593,
+        "shoulder_lift": -30.945054945054945,
+        "elbow_flex": 29.23076923076923,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": -38.9010989010989,
+        "gripper": 20.336269015212167
+      },
+      "target_state": {
+        "shoulder_pan": -0.6593406593406593,
+        "shoulder_lift": -30.945054945054945,
+        "elbow_flex": 29.23076923076923,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": -38.9010989010989,
+        "gripper": 20.336269015212167
+      },
+      "leader_start_state": {
+        "shoulder_pan": -0.13186813186813187,
+        "shoulder_lift": -31.560439560439562,
+        "elbow_flex": 29.142857142857142,
+        "wrist_flex": 61.23076923076923,
+        "wrist_roll": -9.802197802197803,
+        "gripper": 20.336269015212167
+      },
+      "leader_end_state": {
+        "shoulder_pan": -0.6593406593406593,
+        "shoulder_lift": -30.945054945054945,
+        "elbow_flex": 29.23076923076923,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": -38.9010989010989,
+        "gripper": 20.336269015212167
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.615385
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.527473
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -29.098901
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_roll_left_small.",
+      "recorded_at": "2026-06-24T15:28:13.390831",
+      "sample_count": 30
+    },
+    "wrist_roll_right_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -5.4945054945054945,
+        "shoulder_lift": -38.505494505494504,
+        "elbow_flex": 33.714285714285715,
+        "wrist_flex": 63.07692307692308,
+        "wrist_roll": -1.7142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "end_state": {
+        "shoulder_pan": -5.582417582417582,
+        "shoulder_lift": -38.417582417582416,
+        "elbow_flex": 33.89010989010989,
+        "wrist_flex": 63.16483516483517,
+        "wrist_roll": 29.142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "target_state": {
+        "shoulder_pan": -5.582417582417582,
+        "shoulder_lift": -38.417582417582416,
+        "elbow_flex": 33.89010989010989,
+        "wrist_flex": 63.16483516483517,
+        "wrist_roll": 29.142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "leader_start_state": {
+        "shoulder_pan": -5.4945054945054945,
+        "shoulder_lift": -38.505494505494504,
+        "elbow_flex": 33.714285714285715,
+        "wrist_flex": 63.07692307692308,
+        "wrist_roll": -1.7142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "leader_end_state": {
+        "shoulder_pan": -5.582417582417582,
+        "shoulder_lift": -38.417582417582416,
+        "elbow_flex": 33.89010989010989,
+        "wrist_flex": 63.16483516483517,
+        "wrist_roll": 29.142857142857142,
+        "gripper": 20.89671737389912
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.472527472527473,
+        "shoulder_lift": -42.637362637362635,
+        "elbow_flex": 78.41758241758242,
+        "wrist_flex": 53.31868131868132,
+        "wrist_roll": -1.010989010989011,
+        "gripper": 3.349282296650718
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.175824
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.087912
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 0.087912
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 30.857143
+        }
+      ],
+      "human_note": "Recorded from leader arm for wrist_roll_right_small.",
+      "recorded_at": "2026-06-24T15:28:52.660189",
+      "sample_count": 30
+    },
+    "lift_after_grasp": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -6.1098901098901095,
+        "shoulder_lift": 26.9010989010989,
+        "elbow_flex": -7.956043956043956,
+        "wrist_flex": 84.87912087912088,
+        "wrist_roll": -3.912087912087912,
+        "gripper": 1.2810248198558847
+      },
+      "end_state": {
+        "shoulder_pan": -5.670329670329671,
+        "shoulder_lift": -4.571428571428571,
+        "elbow_flex": -8.043956043956044,
+        "wrist_flex": 97.18681318681318,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 0.8807045636509208
+      },
+      "target_state": {
+        "shoulder_pan": -5.670329670329671,
+        "shoulder_lift": -4.571428571428571,
+        "elbow_flex": -8.043956043956044,
+        "wrist_flex": 97.18681318681318,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 0.8807045636509208
+      },
+      "leader_start_state": {
+        "shoulder_pan": -6.1098901098901095,
+        "shoulder_lift": 26.9010989010989,
+        "elbow_flex": -7.956043956043956,
+        "wrist_flex": 84.87912087912088,
+        "wrist_roll": -3.912087912087912,
+        "gripper": 1.2810248198558847
+      },
+      "leader_end_state": {
+        "shoulder_pan": -5.670329670329671,
+        "shoulder_lift": -4.571428571428571,
+        "elbow_flex": -8.043956043956044,
+        "wrist_flex": 97.18681318681318,
+        "wrist_roll": -3.6483516483516483,
+        "gripper": 0.8807045636509208
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.208791208791209,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 68.92307692307692,
+        "wrist_flex": 51.2967032967033,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 15.174299384825702
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.208791208791209,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 68.92307692307692,
+        "wrist_flex": 51.2967032967033,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 15.174299384825702
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "gripper",
+          "delta": -0.40032
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -31.472527
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.43956
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 12.307692
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.263736
+        }
+      ],
+      "human_note": "Recorded from leader arm for lift_after_grasp.",
+      "recorded_at": "2026-06-24T15:34:12.095919",
+      "sample_count": 30
+    },
+    "lift_after_grasp_small": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 17.054945054945055,
+        "elbow_flex": 14.461538461538462,
+        "wrist_flex": 55.34065934065934,
+        "wrist_roll": -0.8351648351648352,
+        "gripper": 0.5604483586869495
+      },
+      "end_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 4.571428571428571,
+        "elbow_flex": 13.67032967032967,
+        "wrist_flex": 62.1978021978022,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 0.5604483586869495
+      },
+      "target_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 4.571428571428571,
+        "elbow_flex": 13.67032967032967,
+        "wrist_flex": 62.1978021978022,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 0.5604483586869495
+      },
+      "leader_start_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 17.054945054945055,
+        "elbow_flex": 14.461538461538462,
+        "wrist_flex": 55.34065934065934,
+        "wrist_roll": -0.8351648351648352,
+        "gripper": 0.5604483586869495
+      },
+      "leader_end_state": {
+        "shoulder_pan": -5.758241758241758,
+        "shoulder_lift": 4.571428571428571,
+        "elbow_flex": 13.67032967032967,
+        "wrist_flex": 62.1978021978022,
+        "wrist_roll": -0.4835164835164835,
+        "gripper": 0.5604483586869495
+      },
+      "follower_start_state": {
+        "shoulder_pan": 7.2967032967032965,
+        "shoulder_lift": -96.96703296703296,
+        "elbow_flex": 69.0989010989011,
+        "wrist_flex": 75.38461538461539,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 14.832535885167463
+      },
+      "follower_end_state": {
+        "shoulder_pan": 7.2967032967032965,
+        "shoulder_lift": -96.96703296703296,
+        "elbow_flex": 69.0989010989011,
+        "wrist_flex": 75.38461538461539,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 14.832535885167463
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.791209
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -12.483516
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 6.857143
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": 0.351648
+        }
+      ],
+      "human_note": "Recorded from leader arm for lift_after_grasp_small.",
+      "recorded_at": "2026-06-24T15:36:53.605036",
+      "sample_count": 30
+    },
+    "reach_start_pose_v2": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 3.2967032967032965,
+        "shoulder_lift": -88.08791208791209,
+        "elbow_flex": 61.40659340659341,
+        "wrist_flex": 72.3956043956044,
+        "wrist_roll": 3.5604395604395602,
+        "gripper": 17.614091273018413
+      },
+      "end_state": {
+        "shoulder_pan": 3.4725274725274726,
+        "shoulder_lift": -1.4945054945054945,
+        "elbow_flex": -27.64835164835165,
+        "wrist_flex": 57.362637362637365,
+        "wrist_roll": 3.120879120879121,
+        "gripper": 17.614091273018413
+      },
+      "target_state": {
+        "shoulder_pan": 3.4725274725274726,
+        "shoulder_lift": -1.4945054945054945,
+        "elbow_flex": -27.64835164835165,
+        "wrist_flex": 57.362637362637365,
+        "wrist_roll": 3.120879120879121,
+        "gripper": 17.614091273018413
+      },
+      "leader_start_state": {
+        "shoulder_pan": 3.2967032967032965,
+        "shoulder_lift": -88.08791208791209,
+        "elbow_flex": 61.40659340659341,
+        "wrist_flex": 72.3956043956044,
+        "wrist_roll": 3.5604395604395602,
+        "gripper": 17.614091273018413
+      },
+      "leader_end_state": {
+        "shoulder_pan": 3.4725274725274726,
+        "shoulder_lift": -1.4945054945054945,
+        "elbow_flex": -27.64835164835165,
+        "wrist_flex": 57.362637362637365,
+        "wrist_roll": 3.120879120879121,
+        "gripper": 17.614091273018413
+      },
+      "follower_start_state": {
+        "shoulder_pan": 1.2307692307692308,
+        "shoulder_lift": -29.978021978021978,
+        "elbow_flex": 69.71428571428571,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": -1.5384615384615385,
+        "gripper": 17.361585782638414
+      },
+      "follower_end_state": {
+        "shoulder_pan": 1.2307692307692308,
+        "shoulder_lift": -29.978021978021978,
+        "elbow_flex": 69.71428571428571,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": -1.5384615384615385,
+        "gripper": 17.361585782638414
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -89.054945
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 86.593407
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.175824
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -15.032967
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.43956
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_start_pose_v2.",
+      "recorded_at": "2026-06-26T16:59:02.078637",
+      "sample_count": 30
+    },
+    "reach_start_pose_v3": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -51.07692307692308,
+        "elbow_flex": 37.67032967032967,
+        "wrist_flex": 67.2967032967033,
+        "wrist_roll": 1.010989010989011,
+        "gripper": 17.7742193755004
+      },
+      "end_state": {
+        "shoulder_pan": 8.395604395604396,
+        "shoulder_lift": -40.527472527472526,
+        "elbow_flex": 9.274725274725276,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": 0.6593406593406593,
+        "gripper": 18.254603682946357
+      },
+      "target_state": {
+        "shoulder_pan": 8.395604395604396,
+        "shoulder_lift": -40.527472527472526,
+        "elbow_flex": 9.274725274725276,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": 0.6593406593406593,
+        "gripper": 18.254603682946357
+      },
+      "leader_start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -51.07692307692308,
+        "elbow_flex": 37.67032967032967,
+        "wrist_flex": 67.2967032967033,
+        "wrist_roll": 1.010989010989011,
+        "gripper": 17.7742193755004
+      },
+      "leader_end_state": {
+        "shoulder_pan": 8.395604395604396,
+        "shoulder_lift": -40.527472527472526,
+        "elbow_flex": 9.274725274725276,
+        "wrist_flex": 60.79120879120879,
+        "wrist_roll": 0.6593406593406593,
+        "gripper": 18.254603682946357
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -28.395604
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.480384
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 10.549451
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.175824
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -6.505495
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.351648
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_start_pose_v3.",
+      "recorded_at": "2026-06-26T17:03:39.857369",
+      "sample_count": 29
+    },
+    "reach_mid_pose": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -104.52747252747253,
+        "elbow_flex": 76.0,
+        "wrist_flex": 70.72527472527473,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.69415532425941
+      },
+      "end_state": {
+        "shoulder_pan": 8.923076923076923,
+        "shoulder_lift": -52.043956043956044,
+        "elbow_flex": 34.15384615384615,
+        "wrist_flex": 69.93406593406593,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.854283426741393
+      },
+      "target_state": {
+        "shoulder_pan": 8.923076923076923,
+        "shoulder_lift": -52.043956043956044,
+        "elbow_flex": 34.15384615384615,
+        "wrist_flex": 69.93406593406593,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.854283426741393
+      },
+      "leader_start_state": {
+        "shoulder_pan": 8.219780219780219,
+        "shoulder_lift": -104.52747252747253,
+        "elbow_flex": 76.0,
+        "wrist_flex": 70.72527472527473,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.69415532425941
+      },
+      "leader_end_state": {
+        "shoulder_pan": 8.923076923076923,
+        "shoulder_lift": -52.043956043956044,
+        "elbow_flex": 34.15384615384615,
+        "wrist_flex": 69.93406593406593,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 17.854283426741393
+      },
+      "follower_start_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "follower_end_state": {
+        "shoulder_pan": 6.857142857142857,
+        "shoulder_lift": -27.428571428571427,
+        "elbow_flex": 68.21978021978022,
+        "wrist_flex": 68.7032967032967,
+        "wrist_roll": 1.3626373626373627,
+        "gripper": 17.361585782638414
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -41.846154
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.160128
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 52.483516
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.703297
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.791209
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_mid_pose.",
+      "recorded_at": "2026-06-26T17:03:31.884489",
+      "sample_count": 30
+    },
+    "move_forward_tiny": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "start_end_delta",
+      "absolute_pose_source": "",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": 1.098901098901099,
+        "shoulder_lift": -24.791208791208792,
+        "elbow_flex": 1.7142857142857142,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -0.3516483516483517,
+        "elbow_flex": -27.384615384615383,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "target_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -0.3516483516483517,
+        "elbow_flex": -27.384615384615383,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "leader_start_state": {
+        "shoulder_pan": 1.098901098901099,
+        "shoulder_lift": -24.791208791208792,
+        "elbow_flex": 1.7142857142857142,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "leader_end_state": {
+        "shoulder_pan": 1.3626373626373627,
+        "shoulder_lift": -0.3516483516483517,
+        "elbow_flex": -27.384615384615383,
+        "wrist_flex": 50.857142857142854,
+        "wrist_roll": -0.3956043956043956,
+        "gripper": 14.251401120896718
+      },
+      "follower_start_state": {
+        "shoulder_pan": 8.43956043956044,
+        "shoulder_lift": -92.57142857142857,
+        "elbow_flex": 97.14285714285714,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 18.045112781954884
+      },
+      "follower_end_state": {
+        "shoulder_pan": 8.43956043956044,
+        "shoulder_lift": -92.57142857142857,
+        "elbow_flex": 97.14285714285714,
+        "wrist_flex": 61.31868131868132,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 18.045112781954884
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -29.098901
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 24.43956
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": 0.263736
+        }
+      ],
+      "human_note": "Recorded from leader arm for move_forward_tiny.",
+      "recorded_at": "2026-06-26T17:21:40.666574",
+      "sample_count": 30
+    },
+    "reach_start_pose_pen_v1": {
+      "enabled": true,
+      "source": "leader_recorded",
+      "execution_mode": "absolute_pose",
+      "record_mode": "start_end_pose",
+      "absolute_pose_source": "leader",
+      "record_seconds": 3.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.021978021978022,
+        "elbow_flex": 11.428571428571429,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "end_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.10989010989011,
+        "elbow_flex": 11.340659340659341,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "target_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.10989010989011,
+        "elbow_flex": 11.340659340659341,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "leader_start_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.021978021978022,
+        "elbow_flex": 11.428571428571429,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "leader_end_state": {
+        "shoulder_pan": -0.5714285714285714,
+        "shoulder_lift": -30.10989010989011,
+        "elbow_flex": 11.340659340659341,
+        "wrist_flex": 78.10989010989012,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.23856209150327
+      },
+      "follower_start_state": {
+        "shoulder_pan": -1.2747252747252746,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 21.142857142857142,
+        "wrist_flex": 69.58241758241758,
+        "wrist_roll": -2.241758241758242,
+        "gripper": 26.217440543601363
+      },
+      "follower_end_state": {
+        "shoulder_pan": -1.2747252747252746,
+        "shoulder_lift": -41.05494505494506,
+        "elbow_flex": 21.142857142857142,
+        "wrist_flex": 69.58241758241758,
+        "wrist_roll": -2.241758241758242,
+        "gripper": 26.217440543601363
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.087912
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from leader arm for reach_start_pose_pen_v1.",
+      "recorded_at": "2026-07-01T13:38:21.614558",
+      "sample_count": 30
+    },
+    "grasp_open_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 10.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -6.637362637362638,
+        "shoulder_lift": -2.4615384615384617,
+        "elbow_flex": 51.20879120879121,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 0.5604483586869495
+      },
+      "end_state": {
+        "shoulder_pan": -8.307692307692308,
+        "shoulder_lift": -2.3736263736263736,
+        "elbow_flex": 51.2967032967033,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 44.435548438751
+      },
+      "target_state": {
+        "shoulder_pan": -8.307692307692308,
+        "shoulder_lift": -2.3736263736263736,
+        "elbow_flex": 51.2967032967033,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 44.435548438751
+      },
+      "leader_start_state": {
+        "shoulder_pan": -6.637362637362638,
+        "shoulder_lift": -2.4615384615384617,
+        "elbow_flex": 51.20879120879121,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 0.5604483586869495
+      },
+      "leader_end_state": {
+        "shoulder_pan": -8.307692307692308,
+        "shoulder_lift": -2.3736263736263736,
+        "elbow_flex": 51.2967032967033,
+        "wrist_flex": 43.38461538461539,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 44.435548438751
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 20.65934065934066,
+        "elbow_flex": -34.81318681318681,
+        "wrist_flex": 78.54945054945055,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 17.088174982911823
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 21.186813186813186,
+        "elbow_flex": -34.46153846153846,
+        "wrist_flex": 78.54945054945055,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 58.09979494190021
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.351648
+        },
+        {
+          "motor": "gripper",
+          "delta": 41.01162
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.527473
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_open_v1.",
+      "recorded_at": "2026-07-13T16:28:12.346593",
+      "sample_count": 94,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "gripper"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_small_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 10.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -11.384615384615385,
+        "shoulder_lift": 2.8131868131868134,
+        "elbow_flex": -10.945054945054945,
+        "wrist_flex": 90.85714285714286,
+        "wrist_roll": -1.4505494505494505,
+        "gripper": 42.43394715772618
+      },
+      "end_state": {
+        "shoulder_pan": -13.31868131868132,
+        "shoulder_lift": 2.10989010989011,
+        "elbow_flex": 41.53846153846154,
+        "wrist_flex": 69.4065934065934,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 42.43394715772618
+      },
+      "target_state": {
+        "shoulder_pan": -13.31868131868132,
+        "shoulder_lift": 2.10989010989011,
+        "elbow_flex": 41.53846153846154,
+        "wrist_flex": 69.4065934065934,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 42.43394715772618
+      },
+      "leader_start_state": {
+        "shoulder_pan": -11.384615384615385,
+        "shoulder_lift": 2.8131868131868134,
+        "elbow_flex": -10.945054945054945,
+        "wrist_flex": 90.85714285714286,
+        "wrist_roll": -1.4505494505494505,
+        "gripper": 42.43394715772618
+      },
+      "leader_end_state": {
+        "shoulder_pan": -13.31868131868132,
+        "shoulder_lift": 2.10989010989011,
+        "elbow_flex": 41.53846153846154,
+        "wrist_flex": 69.4065934065934,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 42.43394715772618
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.6153846153846154,
+        "shoulder_lift": 21.89010989010989,
+        "elbow_flex": -34.10989010989011,
+        "wrist_flex": 78.28571428571429,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 57.552973342447025
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.6153846153846154,
+        "shoulder_lift": 21.626373626373628,
+        "elbow_flex": 18.46153846153846,
+        "wrist_flex": 58.32967032967033,
+        "wrist_roll": 1.098901098901099,
+        "gripper": 57.552973342447025
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 52.571429
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": -0.263736
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -19.956044
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_small_v1.",
+      "recorded_at": "2026-07-13T16:48:44.500368",
+      "sample_count": 94,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_close_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 5.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -18.153846153846153,
+        "shoulder_lift": 5.362637362637362,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 75.90072057646117
+      },
+      "end_state": {
+        "shoulder_pan": -18.32967032967033,
+        "shoulder_lift": 5.450549450549451,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 37.469975980784625
+      },
+      "target_state": {
+        "shoulder_pan": -18.32967032967033,
+        "shoulder_lift": 5.450549450549451,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 37.469975980784625
+      },
+      "leader_start_state": {
+        "shoulder_pan": -18.153846153846153,
+        "shoulder_lift": 5.362637362637362,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 75.90072057646117
+      },
+      "leader_end_state": {
+        "shoulder_pan": -18.32967032967033,
+        "shoulder_lift": 5.450549450549451,
+        "elbow_flex": 51.824175824175825,
+        "wrist_flex": 53.934065934065934,
+        "wrist_roll": 2.769230769230769,
+        "gripper": 37.469975980784625
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 31.208791208791208,
+        "elbow_flex": 4.65934065934066,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": 0.9230769230769231,
+        "gripper": 58.783321941216684
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.43956043956043955,
+        "shoulder_lift": 31.208791208791208,
+        "elbow_flex": 3.868131868131868,
+        "wrist_flex": 71.86813186813187,
+        "wrist_roll": 0.9230769230769231,
+        "gripper": 27.8879015721121
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": -0.791209
+        },
+        {
+          "motor": "gripper",
+          "delta": -30.89542
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_close_v1.",
+      "recorded_at": "2026-07-13T17:28:45.756317",
+      "sample_count": 48,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "gripper"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_stage1_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 10.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -21.494505494505493,
+        "shoulder_lift": -14.68131868131868,
+        "elbow_flex": 20.0,
+        "wrist_flex": 53.40659340659341,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.653322658126502
+      },
+      "end_state": {
+        "shoulder_pan": -21.582417582417584,
+        "shoulder_lift": -14.593406593406593,
+        "elbow_flex": 19.824175824175825,
+        "wrist_flex": 91.56043956043956,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.733386709367494
+      },
+      "target_state": {
+        "shoulder_pan": -21.582417582417584,
+        "shoulder_lift": -14.593406593406593,
+        "elbow_flex": 19.824175824175825,
+        "wrist_flex": 91.56043956043956,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.733386709367494
+      },
+      "leader_start_state": {
+        "shoulder_pan": -21.494505494505493,
+        "shoulder_lift": -14.68131868131868,
+        "elbow_flex": 20.0,
+        "wrist_flex": 53.40659340659341,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.653322658126502
+      },
+      "leader_end_state": {
+        "shoulder_pan": -21.582417582417584,
+        "shoulder_lift": -14.593406593406593,
+        "elbow_flex": 19.824175824175825,
+        "wrist_flex": 91.56043956043956,
+        "wrist_roll": -1.3626373626373627,
+        "gripper": 16.733386709367494
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.7032967032967034,
+        "shoulder_lift": 23.824175824175825,
+        "elbow_flex": -33.582417582417584,
+        "wrist_flex": 78.1978021978022,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 57.34791524265208
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.7032967032967034,
+        "shoulder_lift": 24.703296703296704,
+        "elbow_flex": -33.23076923076923,
+        "wrist_flex": 94.02197802197803,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 57.34791524265208
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 0.351648
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.879121
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": 15.824176
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_stage1_v1.",
+      "recorded_at": "2026-07-13T17:07:14.439187",
+      "sample_count": 94,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_stage2_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 6.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -18.857142857142858,
+        "shoulder_lift": 1.1428571428571428,
+        "elbow_flex": -2.065934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 8.246597277822259
+      },
+      "end_state": {
+        "shoulder_pan": -18.945054945054945,
+        "shoulder_lift": 1.3186813186813187,
+        "elbow_flex": 24.65934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.6593406593406593,
+        "gripper": 8.486789431545235
+      },
+      "target_state": {
+        "shoulder_pan": -18.945054945054945,
+        "shoulder_lift": 1.3186813186813187,
+        "elbow_flex": 24.65934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.6593406593406593,
+        "gripper": 8.486789431545235
+      },
+      "leader_start_state": {
+        "shoulder_pan": -18.857142857142858,
+        "shoulder_lift": 1.1428571428571428,
+        "elbow_flex": -2.065934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.5714285714285714,
+        "gripper": 8.246597277822259
+      },
+      "leader_end_state": {
+        "shoulder_pan": -18.945054945054945,
+        "shoulder_lift": 1.3186813186813187,
+        "elbow_flex": 24.65934065934066,
+        "wrist_flex": 79.07692307692308,
+        "wrist_roll": -0.6593406593406593,
+        "gripper": 8.486789431545235
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.3516483516483517,
+        "shoulder_lift": 26.021978021978022,
+        "elbow_flex": -32.879120879120876,
+        "wrist_flex": 92.79120879120879,
+        "wrist_roll": 1.1868131868131868,
+        "gripper": 58.236500341763495
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.3516483516483517,
+        "shoulder_lift": 26.9010989010989,
+        "elbow_flex": -6.153846153846154,
+        "wrist_flex": 92.61538461538461,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 58.236500341763495
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 26.725275
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.879121
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -0.175824
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.351648
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_stage2_v1.",
+      "recorded_at": "2026-07-13T17:19:14.335814",
+      "sample_count": 57,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    },
+    "grasp_lower_stage3_v1": {
+      "enabled": true,
+      "source": "post_stop_leader_recorded",
+      "execution_mode": "relative_delta",
+      "record_mode": "post_stop_teleop_mirror",
+      "record_seconds": 6.0,
+      "sample_hz": 10.0,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "start_state": {
+        "shoulder_pan": -18.417582417582416,
+        "shoulder_lift": 3.1648351648351647,
+        "elbow_flex": 37.84615384615385,
+        "wrist_flex": 74.15384615384616,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 26.10088070456365
+      },
+      "end_state": {
+        "shoulder_pan": -19.384615384615383,
+        "shoulder_lift": 3.6923076923076925,
+        "elbow_flex": 51.032967032967036,
+        "wrist_flex": 53.582417582417584,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 26.501200960768617
+      },
+      "target_state": {
+        "shoulder_pan": -19.384615384615383,
+        "shoulder_lift": 3.6923076923076925,
+        "elbow_flex": 51.032967032967036,
+        "wrist_flex": 53.582417582417584,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 26.501200960768617
+      },
+      "leader_start_state": {
+        "shoulder_pan": -18.417582417582416,
+        "shoulder_lift": 3.1648351648351647,
+        "elbow_flex": 37.84615384615385,
+        "wrist_flex": 74.15384615384616,
+        "wrist_roll": 4.087912087912088,
+        "gripper": 26.10088070456365
+      },
+      "leader_end_state": {
+        "shoulder_pan": -19.384615384615383,
+        "shoulder_lift": 3.6923076923076925,
+        "elbow_flex": 51.032967032967036,
+        "wrist_flex": 53.582417582417584,
+        "wrist_roll": 2.681318681318681,
+        "gripper": 26.501200960768617
+      },
+      "follower_start_state": {
+        "shoulder_pan": -0.26373626373626374,
+        "shoulder_lift": 28.307692307692307,
+        "elbow_flex": -5.450549450549451,
+        "wrist_flex": 92.61538461538461,
+        "wrist_roll": 0.8351648351648352,
+        "gripper": 58.236500341763495
+      },
+      "follower_end_state": {
+        "shoulder_pan": -0.3516483516483517,
+        "shoulder_lift": 28.923076923076923,
+        "elbow_flex": 7.912087912087912,
+        "wrist_flex": 71.95604395604396,
+        "wrist_roll": 0.7472527472527473,
+        "gripper": 58.44155844155844
+      },
+      "deltas": [
+        {
+          "motor": "elbow_flex",
+          "delta": 13.362637
+        },
+        {
+          "motor": "gripper",
+          "delta": 0.205058
+        },
+        {
+          "motor": "shoulder_lift",
+          "delta": 0.615385
+        },
+        {
+          "motor": "shoulder_pan",
+          "delta": -0.087912
+        },
+        {
+          "motor": "wrist_flex",
+          "delta": -20.659341
+        },
+        {
+          "motor": "wrist_roll",
+          "delta": -0.087912
+        }
+      ],
+      "human_note": "Recorded from held post-stop pose for grasp_lower_stage3_v1.",
+      "recorded_at": "2026-07-13T17:27:00.730261",
+      "sample_count": 57,
+      "post_stop_pose_recording": true,
+      "post_stop_grasp_record_mode": "teleop_mirror",
+      "teleop_mirror_allowed_motors": [
+        "wrist_flex",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "teleop_mirror_enabled": true
+    }
+  },
+  "entries_key": "primitives",
+  "path": "configs/so101_lab/vlm_primitive/leader_recorded_primitives.json"
+}

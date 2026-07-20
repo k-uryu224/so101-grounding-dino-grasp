@@ -121,6 +121,18 @@ class RobotClientConfig:
     # Task instruction for the robot to execute (e.g., 'fold my tshirt')
     task: str = field(default="", metadata={"help": "Task instruction for the robot to execute"})
 
+    # Optional observation key remapping so live robot camera names can match the policy schema.
+    rename_map: dict[str, str] = field(
+        default_factory=dict,
+        metadata={"help": "Optional observation key rename map (e.g. wrist camera -> policy camera1 key)"},
+    )
+
+    # Optional duplication map to fill policy-required image slots from an existing image source.
+    duplicate_image_map: dict[str, str] = field(
+        default_factory=dict,
+        metadata={"help": "Optional image duplication map (e.g. policy camera1 key -> policy camera2 key)"},
+    )
+
     # Network configuration
     server_address: str = field(default="localhost:8080", metadata={"help": "Server address to connect to"})
 
@@ -146,6 +158,18 @@ class RobotClientConfig:
     # Debug configuration
     debug_visualize_queue_size: bool = field(
         default=False, metadata={"help": "Visualize the action queue size"}
+    )
+    debug_action_flow: bool = field(
+        default=False,
+        metadata={"help": "Log received action chunk summaries, aggregation outcomes, and actions sent"},
+    )
+    max_control_steps: int | None = field(
+        default=None,
+        metadata={"help": "Optional stop after this many control-loop iterations for a short diagnostic run"},
+    )
+    max_runtime_s: float | None = field(
+        default=None,
+        metadata={"help": "Optional stop after this many wall-clock seconds for a short diagnostic run"},
     )
 
     @property
@@ -179,6 +203,22 @@ class RobotClientConfig:
         if self.actions_per_chunk <= 0:
             raise ValueError(f"actions_per_chunk must be positive, got {self.actions_per_chunk}")
 
+        for old_key, new_key in self.rename_map.items():
+            if not old_key or not new_key:
+                raise ValueError(f"rename_map keys and values must be non-empty strings, got {old_key!r}: {new_key!r}")
+
+        for source_key, target_key in self.duplicate_image_map.items():
+            if not source_key or not target_key:
+                raise ValueError(
+                    f"duplicate_image_map keys and values must be non-empty strings, got {source_key!r}: {target_key!r}"
+                )
+
+        if self.max_control_steps is not None and self.max_control_steps <= 0:
+            raise ValueError(f"max_control_steps must be positive when set, got {self.max_control_steps}")
+
+        if self.max_runtime_s is not None and self.max_runtime_s <= 0:
+            raise ValueError(f"max_runtime_s must be positive when set, got {self.max_runtime_s}")
+
         self.aggregate_fn = get_aggregate_function(self.aggregate_fn_name)
 
     @classmethod
@@ -198,6 +238,11 @@ class RobotClientConfig:
             "fps": self.fps,
             "actions_per_chunk": self.actions_per_chunk,
             "task": self.task,
+            "rename_map": self.rename_map,
+            "duplicate_image_map": self.duplicate_image_map,
             "debug_visualize_queue_size": self.debug_visualize_queue_size,
+            "debug_action_flow": self.debug_action_flow,
+            "max_control_steps": self.max_control_steps,
+            "max_runtime_s": self.max_runtime_s,
             "aggregate_fn_name": self.aggregate_fn_name,
         }

@@ -1,0 +1,103 @@
+{
+  "manifest_name": "object_target_grasp_v1_10demo_manifest",
+  "task_type": "object_target_grasp",
+  "policy_baseline": "ACT",
+  "final_implementation_goal": "Public-pretrained, self-adapted, target-conditioned SO101 grasp policy",
+  "public_pretraining_sources": [
+    {
+      "dataset_id": "bursomi/so101_grasp_dataset",
+      "role": "primary_motion_prior_pretrain",
+      "use_for_target_conditioned_eval": false,
+      "notes": "motion prior / grasp prior source only. target-conditioned evaluation source ではありません。"
+    },
+    {
+      "dataset_id": "lerobot/svla_so101_pickplace",
+      "role": "secondary_pickplace_reference",
+      "use_for_target_conditioned_eval": false,
+      "notes": "pick-place motion reference only. target-conditioned evaluation source ではありません。"
+    }
+  ],
+  "self_finetune_sources": [
+    {
+      "set_id": "object_target_grasp_v1_10demo_set",
+      "role": "main_self_finetune_and_eval_demo_set",
+      "notes": "pen 5 本、white_box 5 本、全 10 本 target_lift_success の固定 self demo set です。"
+    }
+  ],
+  "eval_sources": [
+    {
+      "set_id": "object_target_grasp_v1_10demo_set",
+      "role": "heldout_target_conditioned_eval_reference",
+      "notes": "train / val split を作る前提で、target-conditioned evaluation の参照元として使います。"
+    }
+  ],
+  "required_observation_keys": [
+    "wrist",
+    "overhead",
+    "target_label",
+    "target_instruction",
+    "multi_object_scene",
+    "wrong_object_evaluation",
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "required_action_keys": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "target_condition_keys": [
+    "target_condition_enabled",
+    "target_label",
+    "target_instruction",
+    "target_condition_type",
+    "distractor_labels_json",
+    "multi_object_scene",
+    "wrong_object_evaluation",
+    "target_condition_note",
+    "visual_target_grasp_result",
+    "target_grasp_quality_note"
+  ],
+  "quality_filter": {
+    "required_target_condition_enabled": true,
+    "required_target_condition_type": "target_label",
+    "required_multi_object_scene": true,
+    "required_wrong_object_evaluation": true,
+    "required_visual_target_grasp_result": "target_lift_success",
+    "reject_visual_results": [
+      "target_grasp_success_no_lift",
+      "wrong_object_grasped",
+      "no_grasp",
+      "pushed_object",
+      "dropped_object",
+      "partial_contact"
+    ],
+    "notes": "target_lift_success のみを正例として扱い、終了時 release/drop の注記は success の失格条件にしません。"
+  },
+  "train_val_split_recommendation": {
+    "policy": "balanced_by_target_label",
+    "train_runs": [
+      "replay-object-target-grasp-pen-163116-multicam-frac-safe-1",
+      "replay-object-target-grasp-eraser-172344-multicam-frac-safe-1",
+      "replay-object-target-grasp-white-box-173056-multicam-frac-safe-1",
+      "replay-object-target-grasp-pen-173717-multicam-frac-safe-1",
+      "replay-object-target-grasp-white-box-174124-multicam-frac-safe-1",
+      "replay-object-target-grasp-pen-174823-multicam-frac-safe-1",
+      "replay-object-target-grasp-white-box-175304-multicam-frac-safe-1",
+      "replay-object-target-grasp-pen-175711-multicam-frac-safe-1"
+    ],
+    "val_runs": [
+      "replay-object-target-grasp-white-box-180017-multicam-frac-safe-1",
+      "replay-object-target-grasp-pen-180549-multicam-frac-safe-1"
+    ],
+    "notes": "val は target_label の balance を崩さないように white_box 1 本 + pen 1 本の最小 holdout にします。"
+  },
+  "notes": "この manifest は ACT baseline 準備のためのものです。public_pretraining_sources は motion prior と task schema の理解に使い、target-conditioned evaluation には使いません。self_finetune_sources は object_target_grasp_v1_10demo_set のみを第一候補とし、必要なら後続 set を追加します。"
+}

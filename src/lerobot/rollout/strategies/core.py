@@ -22,6 +22,7 @@ import time
 from typing import TYPE_CHECKING
 
 from lerobot.datasets.utils import DEFAULT_VIDEO_FILE_SIZE_IN_MB
+from lerobot.configs.dataset import DatasetRecordConfig
 from lerobot.utils.action_interpolator import ActionInterpolator
 from lerobot.utils.constants import OBS_STR
 from lerobot.utils.feature_utils import build_dataset_frame
@@ -259,6 +260,31 @@ def estimate_max_episode_seconds(
         return 300.0
 
     return (target_size_mb * 1024 * 1024) / bytes_per_second
+
+
+def resolve_episode_duration_seconds(
+    dataset: DatasetRecordConfig | None,
+    dataset_features: dict,
+    fps: float,
+    target_size_mb: float = DEFAULT_VIDEO_FILE_SIZE_IN_MB,
+    default_seconds: float = 300.0,
+) -> float:
+    """Resolve the episode duration for time-based recording strategies.
+
+    ``dataset.episode_time_s`` is preferred when provided. If it is not
+    set or is invalid, fall back to the conservative video-size estimate
+    used by continuous-recording strategies.
+    """
+    if dataset is not None:
+        episode_time_s = getattr(dataset, "episode_time_s", None)
+        try:
+            if episode_time_s is not None and float(episode_time_s) > 0:
+                return float(episode_time_s)
+        except (TypeError, ValueError):
+            logger.warning("Invalid dataset.episode_time_s=%r; falling back to estimated episode duration", episode_time_s)
+
+    estimated = estimate_max_episode_seconds(dataset_features, fps, target_size_mb=target_size_mb)
+    return estimated if estimated > 0 else default_seconds
 
 
 # ---------------------------------------------------------------------------

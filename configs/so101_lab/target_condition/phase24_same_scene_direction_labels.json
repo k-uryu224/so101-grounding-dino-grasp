@@ -1,0 +1,34 @@
+{
+  "config_name": "phase24_same_scene_direction_labels",
+  "source_phase": "phase22_same_scene_ab",
+  "initial_motion_proxy_dimension": "shoulder_pan",
+  "initial_motion_window_frames": 5,
+  "positive_shoulder_pan_label": "right",
+  "negative_shoulder_pan_label": "left",
+  "unclear_label": "unclear",
+  "runs": [
+    {
+      "run_id": "vlm_rollout_metadata_20260623_145054",
+      "target_name": "pen",
+      "target_condition": [
+        1.0,
+        0.0
+      ],
+      "target_position_label": "left",
+      "scene_image_path": "results/so101_lab/vlm_rollout_metadata/vlm_rollout_metadata_20260623_145054/scene_images/phase22_same_scene_ab_pen_fps5_timeout25.png",
+      "note": "pen is slightly left of the white_box in the shared scene."
+    },
+    {
+      "run_id": "vlm_rollout_metadata_20260623_145223",
+      "target_name": "white_box",
+      "target_condition": [
+        0.0,
+        1.0
+      ],
+      "target_position_label": "right",
+      "scene_image_path": "results/so101_lab/vlm_rollout_metadata/vlm_rollout_metadata_20260623_145223/scene_images/phase22_same_scene_ab_white_box_fps5_timeout25.png",
+      "note": "white_box is on the right side of the shared scene."
+    }
+  ],
+  "note": "Manual coarse labels for Phase 24. Do not infer labels automatically."
+}

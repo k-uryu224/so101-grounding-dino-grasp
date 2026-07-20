@@ -1,0 +1,89 @@
+{
+  "set_id": "simple_arm_only_reach_set_v1",
+  "status": "usable",
+  "task_type": "arm_only_reach",
+  "task_instruction": "Move the SO-ARM101 arm slowly toward a target position without using the gripper, then hold the final pose.",
+  "total_episodes": 4,
+  "accepted_baseline_count": 1,
+  "additional_usable_count": 3,
+  "object_present": false,
+  "gripper": {
+    "intended_use": false,
+    "note": "This set is for arm-only reach only. It is not a grasping dataset and not a gripper-control dataset. gripper.pos may appear in the LeRobot action schema, but it is not part of the task objective.",
+    "replay_arm_only": true,
+    "replay_excluded_action_keys": [
+      "gripper.pos"
+    ],
+    "replay_gripper_action_is_task_objective": false,
+    "replay_action_filter_requested": true,
+    "replay_action_filter_enforced": false,
+    "replay_action_filter_note": "Current wrapper uses lerobot-replay as a subprocess, so gripper.pos exclusion is recorded as metadata only and is not yet enforced during replay."
+  },
+  "episodes": [
+    {
+      "baseline_id": "simple_arm_only_reach_135705",
+      "status": "accepted",
+      "dataset_repo_id": "k-uryu/so101-arm-only-reach-simple-20260618-135705",
+      "dataset_root": "results/lerobot_datasets/so101-arm-only-reach-simple-20260618-135705",
+      "episode": 0,
+      "wrapper_run_id": "replay-simple-arm-only-reach-135705-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true
+      },
+      "note": "Accepted baseline episode for the set."
+    },
+    {
+      "baseline_id": "",
+      "status": "usable",
+      "dataset_repo_id": "k-uryu/so101-arm-only-reach-simple-20260618-143604",
+      "dataset_root": "results/lerobot_datasets/so101-arm-only-reach-simple-20260618-143604",
+      "episode": 0,
+      "wrapper_run_id": "replay-simple-arm-only-reach-143604-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-143604-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true
+      },
+      "note": "Additional usable episode after calibration."
+    },
+    {
+      "baseline_id": "",
+      "status": "usable",
+      "dataset_repo_id": "k-uryu/so101-arm-only-reach-simple-20260618-144454",
+      "dataset_root": "results/lerobot_datasets/so101-arm-only-reach-simple-20260618-144454",
+      "episode": 0,
+      "wrapper_run_id": "replay-simple-arm-only-reach-144454-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-144454-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true
+      },
+      "note": "Additional usable episode after calibration."
+    },
+    {
+      "baseline_id": "",
+      "status": "usable",
+      "dataset_repo_id": "k-uryu/so101-arm-only-reach-simple-20260618-144744",
+      "dataset_root": "results/lerobot_datasets/so101-arm-only-reach-simple-20260618-144744",
+      "episode": 0,
+      "wrapper_run_id": "replay-simple-arm-only-reach-144744-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-144744-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true
+      },
+      "note": "Wrapper summary shows success and passed overall, but camera_motion_verified_steps=0 and camera_motion_unverified_steps=1. Standalone replay visual review still looked usable, so keep this episode in the usable set with this note attached."
+    }
+  ],
+  "collection_note": "Simple arm-only reach set created after recalibration. Each episode completed record -> standalone replay -> SO101 Lab wrapper replay -> artifact capture -> quality table registration, producing the first usable set for this task family."
+}

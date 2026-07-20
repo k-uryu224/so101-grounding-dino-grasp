@@ -1,0 +1,165 @@
+{
+  "experiment_name": "so101_replay_episode",
+  "task_instruction": "Grasp the pen and lift it slightly.",
+  "mode": "replay_episode",
+  "output_root": "results/so101_lab",
+  "notes": "Primary research path: teleop -> record -> replay. Use this wrapper for arm-only replay while gripper motor 6 is unavailable.",
+  "observation_settle_time_sec": 0.4,
+  "after_action_capture_delay_sec": 0.3,
+  "joint_motion_tolerance": 1.0,
+  "robot": {
+    "backend": "lerobot",
+    "enable_robot": true,
+    "robot_port": "/dev/tty.usbmodem5C4C1285061",
+    "robot_id": "so101_follower",
+    "robot_type": "so101_follower",
+    "speed": "low",
+    "max_relative_target": null,
+    "calibrate_on_connect": false,
+    "skip_motor_check": true,
+    "disable_torque_on_disconnect": false,
+    "robot_calibration_dir": "",
+    "gripper_open_value": 32.0,
+    "gripper_closed_value": 25.0
+  },
+  "camera": {
+    "enabled": true,
+    "backend": "opencv",
+    "camera_index": 0,
+    "camera_role": "wrist",
+    "camera_key": "",
+    "source_path": "",
+    "save_before_each_step": true,
+    "save_after_each_step": true,
+    "save_comparison_artifacts": true,
+    "motion_pixel_threshold": 4.0,
+    "require_motion_detection": false,
+    "auto_exposure": null,
+    "exposure": null,
+    "brightness": null,
+    "contrast": null,
+    "focus": null,
+    "auto_focus": null,
+    "white_balance_blue_u": null,
+    "warmup_frames": 12,
+    "capture_delay_sec": 0.05
+  },
+  "cameras": [
+    {
+      "role": "wrist",
+      "backend": "opencv",
+      "index": 0,
+      "enabled": true
+    },
+    {
+      "role": "overhead",
+      "backend": "opencv",
+      "index": 1,
+      "enabled": true
+    }
+  ],
+  "primary_camera_role": "wrist",
+  "replay": {
+    "enabled": true,
+    "dataset_repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-180549",
+    "episode_index": 0,
+    "local_dataset_path": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-180549",
+    "fps": 30,
+    "source": "lerobot_replay",
+    "capture_before": true,
+    "capture_after": true,
+    "save_replay_stdout": true,
+    "save_replay_stderr": true,
+    "play_sounds": false,
+    "requires_gripper": false,
+    "arm_only": false,
+    "exclude_action_keys": [],
+    "mid_replay_capture": {
+      "enabled": true,
+      "count": 5,
+      "timing": "fractional_replay_time",
+      "fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.78,
+        0.92
+      ],
+      "start_delay_s": 3.0,
+      "capture_interval_s": 0.5,
+      "max_candidates": 30,
+      "timeout_s": 40.0,
+      "roles": [
+        "wrist",
+        "overhead"
+      ]
+    },
+    "notes": "Fill dataset_repo_id and optional local_dataset_path before running.",
+    "repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-180549",
+    "root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-180549",
+    "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-180549",
+    "episode": 0,
+    "disable_torque_on_disconnect": false
+  },
+  "object": {
+    "present": true,
+    "description": "multi-object scene with target pen and distractor white box",
+    "placement_notes": "The target object is pen. The distractor object is white_box. The task is to grasp the pen and lift it slightly.",
+    "operator_visual_check_required": false,
+    "operator_visual_check": false,
+    "operator_visual_notes": ""
+  },
+  "steps": [],
+  "task_type": "object_target_grasp",
+  "pre_grasp": {
+    "enabled": true,
+    "as_subphase": true,
+    "gripper_expected_state": "open_before_close",
+    "gripper_close_intended": true,
+    "grasp_intended": true,
+    "contact_intended": true,
+    "note": "The episode may pass through a pre-grasp pose before closing the gripper, but the task objective is the minimal place trial."
+  },
+  "grasp": {
+    "enabled": true,
+    "trial": true,
+    "target_grasp": true,
+    "gripper_close_intended": true,
+    "grasp_intended": true,
+    "lift_intended": true,
+    "place_intended": false,
+    "wrong_object_grasped": null,
+    "note": "This is a target-conditioned grasp trial. Success requires grasping the target pen, not the distractor."
+  },
+  "lift": {
+    "enabled": true,
+    "trial": true,
+    "minimal_lift_intended": true,
+    "lifted_hold_intended": true,
+    "end_lifted_intended": true,
+    "large_translation_intended": false,
+    "place_intended": false,
+    "bin_insertion_intended": false,
+    "note": "The target pen should be lifted slightly after grasping."
+  },
+  "place": {
+    "enabled": false,
+    "trial": false,
+    "place_intended": false,
+    "bin_insertion_intended": false,
+    "large_translation_intended": false,
+    "note": "Place is not part of object_target_grasp."
+  },
+  "target_condition": {
+    "enabled": true,
+    "target_label": "pen",
+    "target_instruction": "grasp the pen",
+    "distractor_labels": [
+      "white_box"
+    ],
+    "target_condition_type": "target_label",
+    "multi_object_scene": true,
+    "wrong_object_evaluation": true,
+    "note": "The robot should grasp the specified target object, pen, and avoid grasping the distractor object."
+  }
+}

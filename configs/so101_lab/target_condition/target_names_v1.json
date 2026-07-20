@@ -1,0 +1,18 @@
+{
+  "config_name": "target_names_v1",
+  "target_names": [
+    "pen",
+    "white_box"
+  ],
+  "target_condition_vectors": {
+    "pen": [
+      1.0,
+      0.0
+    ],
+    "white_box": [
+      0.0,
+      1.0
+    ]
+  },
+  "notes": "Target-conditioned ACT uses this fixed label set for Phase 10 preparation."
+}

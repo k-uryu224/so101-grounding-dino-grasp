@@ -49,6 +49,7 @@ import torch
 
 from lerobot.cameras.opencv import OpenCVCameraConfig  # noqa: F401
 from lerobot.cameras.realsense import RealSenseCameraConfig  # noqa: F401
+from lerobot.cameras.zmq import ZMQCameraConfig  # noqa: F401
 from lerobot.robots import (  # noqa: F401
     Robot,
     RobotConfig,
@@ -106,6 +107,8 @@ class RobotClient:
             lerobot_features,
             config.actions_per_chunk,
             config.policy_device,
+            rename_map=config.rename_map,
+            duplicate_image_map=config.duplicate_image_map,
         )
         self.channel = grpc.insecure_channel(
             self.server_address, grpc_channel_options(initial_backoff=f"{config.environment_dt:.4f}s")
@@ -126,6 +129,11 @@ class RobotClient:
         self.action_queue_lock = threading.Lock()  # Protect queue operations
         self.action_queue_size = []
         self.start_barrier = threading.Barrier(2)  # 2 threads: action receiver, control loop
+        self.received_chunk_count = 0
+        self.control_step_count = 0
+        self.control_loop_started_at = None
+        self._latest_observation_lock = threading.Lock()
+        self._latest_observation_state: dict[str, float] = {}
 
         # FPS measurement
         self.fps_tracker = FPSTracker(target_fps=self.config.fps)
@@ -225,7 +233,7 @@ class RobotClient:
         self,
         incoming_actions: list[TimedAction],
         aggregate_fn: Callable[[torch.Tensor, torch.Tensor], torch.Tensor] | None = None,
-    ):
+    ) -> dict[str, int]:
         """Finds the same timestep actions in the queue and aggregates them using the aggregate_fn"""
         if aggregate_fn is None:
             # default aggregate function: take the latest action
@@ -237,6 +245,7 @@ class RobotClient:
             internal_queue = self.action_queue.queue
 
         current_action_queue = {action.get_timestep(): action.get_action() for action in internal_queue}
+        aggregate_stats = {"added": 0, "aggregated": 0, "dropped": 0}
 
         for new_action in incoming_actions:
             with self.latest_action_lock:
@@ -244,11 +253,13 @@ class RobotClient:
 
             # New action is older than the latest action in the queue, skip it
             if new_action.get_timestep() <= latest_action:
+                aggregate_stats["dropped"] += 1
                 continue
 
             # If the new action's timestep is not in the current action queue, add it directly
             elif new_action.get_timestep() not in current_action_queue:
                 future_action_queue.put(new_action)
+                aggregate_stats["added"] += 1
                 continue
 
             # If the new action's timestep is in the current action queue, aggregate it
@@ -262,9 +273,39 @@ class RobotClient:
                     ),
                 )
             )
+            aggregate_stats["aggregated"] += 1
 
         with self.action_queue_lock:
             self.action_queue = future_action_queue
+        return aggregate_stats
+
+    def _summarize_action_chunk(self, timed_actions: list[TimedAction]) -> dict[str, Any]:
+        if not timed_actions:
+            return {}
+
+        stacked = torch.stack([timed_action.get_action().detach().float().cpu() for timed_action in timed_actions], dim=0)
+        first_action = stacked[0].tolist()
+        return {
+            "chunk_len": len(timed_actions),
+            "first_timestep": timed_actions[0].get_timestep(),
+            "last_timestep": timed_actions[-1].get_timestep(),
+            "first_action": [round(float(x), 6) for x in first_action],
+            "min": round(float(stacked.min().item()), 6),
+            "max": round(float(stacked.max().item()), 6),
+            "mean": round(float(stacked.mean().item()), 6),
+            "std": round(float(stacked.std(unbiased=False).item()), 6),
+        }
+
+    def _latest_state_delta(self, action_dict: dict[str, float]) -> dict[str, float] | None:
+        with self._latest_observation_lock:
+            latest_state = dict(self._latest_observation_state)
+        if not latest_state:
+            return None
+        return {
+            joint_name: round(float(target_value - latest_state[joint_name]), 6)
+            for joint_name, target_value in action_dict.items()
+            if joint_name in latest_state
+        }
 
     def receive_actions(self, verbose: bool = False):
         """Receive actions from the policy server"""
@@ -302,6 +343,7 @@ class RobotClient:
                     self.logger.debug(f"Actions kept on device: {client_device}")
 
                 self.action_chunk_size = max(self.action_chunk_size, len(timed_actions))
+                self.received_chunk_count += 1
 
                 # Calculate network latency if we have matching observations
                 if len(timed_actions) > 0 and verbose:
@@ -331,10 +373,32 @@ class RobotClient:
 
                 # Update action queue
                 start_time = time.perf_counter()
-                self._aggregate_action_queues(timed_actions, self.config.aggregate_fn)
+                aggregate_stats = self._aggregate_action_queues(timed_actions, self.config.aggregate_fn)
                 queue_update_time = time.perf_counter() - start_time
 
                 self.must_go.set()  # after receiving actions, next empty queue triggers must-go processing!
+
+                if self.config.debug_action_flow and len(timed_actions) > 0:
+                    with self.action_queue_lock:
+                        queue_size_after = self.action_queue.qsize()
+                    summary = self._summarize_action_chunk(timed_actions)
+                    self.logger.info(
+                        "Action chunk #%s received | queue=%s | span=%s:%s | len=%s | "
+                        "min=%s max=%s mean=%s std=%s | first_action=%s | added=%s aggregated=%s dropped=%s",
+                        self.received_chunk_count,
+                        queue_size_after,
+                        summary["first_timestep"],
+                        summary["last_timestep"],
+                        summary["chunk_len"],
+                        summary["min"],
+                        summary["max"],
+                        summary["mean"],
+                        summary["std"],
+                        summary["first_action"],
+                        aggregate_stats["added"],
+                        aggregate_stats["aggregated"],
+                        aggregate_stats["dropped"],
+                    )
 
                 if verbose:
                     # Get queue state after changes
@@ -378,11 +442,24 @@ class RobotClient:
             timed_action = self.action_queue.get_nowait()
         get_end = time.perf_counter() - get_start
 
-        _performed_action = self.robot.send_action(
-            self._action_tensor_to_action_dict(timed_action.get_action())
-        )
+        action_dict = self._action_tensor_to_action_dict(timed_action.get_action())
+        state_delta = self._latest_state_delta(action_dict)
+        _performed_action = self.robot.send_action(action_dict)
         with self.latest_action_lock:
             self.latest_action = timed_action.get_timestep()
+
+        if self.config.debug_action_flow:
+            with self.action_queue_lock:
+                current_queue_size = self.action_queue.qsize()
+            clipped = _performed_action != action_dict
+            self.logger.info(
+                "send_action called | step=%s | queue=%s | clipped=%s | target=%s | delta_from_latest_state=%s",
+                timed_action.get_timestep(),
+                current_queue_size,
+                clipped,
+                {k: round(float(v), 6) for k, v in action_dict.items()},
+                state_delta,
+            )
 
         if verbose:
             with self.action_queue_lock:
@@ -412,6 +489,12 @@ class RobotClient:
 
             raw_observation: RawObservation = self.robot.get_observation()
             raw_observation["task"] = task
+            with self._latest_observation_lock:
+                self._latest_observation_state = {
+                    key: float(value)
+                    for key, value in raw_observation.items()
+                    if key in self.robot.action_features
+                }
 
             with self.latest_action_lock:
                 latest_action = self.latest_action
@@ -463,8 +546,10 @@ class RobotClient:
 
         _performed_action = None
         _captured_observation = None
+        self.control_loop_started_at = time.perf_counter()
 
         while self.running:
+            self.control_step_count += 1
             control_loop_start = time.perf_counter()
             """Control loop: (1) Performing actions, when available"""
             if self.actions_available():
@@ -477,6 +562,18 @@ class RobotClient:
             self.logger.debug(f"Control loop (ms): {(time.perf_counter() - control_loop_start) * 1000:.2f}")
             # Dynamically adjust sleep time to maintain the desired control frequency
             time.sleep(max(0, self.config.environment_dt - (time.perf_counter() - control_loop_start)))
+
+            if self.config.max_control_steps is not None and self.control_step_count >= self.config.max_control_steps:
+                self.logger.info("Stopping client after max_control_steps=%s", self.config.max_control_steps)
+                self.shutdown_event.set()
+
+            if (
+                self.config.max_runtime_s is not None
+                and self.control_loop_started_at is not None
+                and (time.perf_counter() - self.control_loop_started_at) >= self.config.max_runtime_s
+            ):
+                self.logger.info("Stopping client after max_runtime_s=%s", self.config.max_runtime_s)
+                self.shutdown_event.set()
 
         return _captured_observation, _performed_action
 

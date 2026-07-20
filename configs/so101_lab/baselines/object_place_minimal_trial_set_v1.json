@@ -1,0 +1,182 @@
+{
+  "set_id": "object_place_minimal_trial_set_v1",
+  "status": "usable_trial_set",
+  "task_type": "object_place_minimal_trial",
+  "task_instruction": "Move to the visible object, close the gripper, lift it only slightly, move it a short distance nearby, place it down, open the gripper, and hold briefly after release.",
+  "total_episodes": 3,
+  "adopted_usable_count": 3,
+  "place_success_count": 1,
+  "place_partial_count": 2,
+  "object_present": true,
+  "object": {
+    "present": true,
+    "description": "visible object used as the minimal place target",
+    "placement_notes": "Object was placed near the intended minimal place target. The task is to approach the object, close the gripper, lift it only slightly, move it a short distance nearby, place it down, open the gripper, and hold briefly after release."
+  },
+  "grasp": {
+    "enabled": true,
+    "trial": true,
+    "gripper_close_intended": true,
+    "grasp_intended": true,
+    "lift_intended": true,
+    "place_intended": true,
+    "hold_briefly_intended": true,
+    "note": "この grasp は minimal place の前提です。task objective には close、small lift、短い移動、place、release が含まれます。"
+  },
+  "lift": {
+    "enabled": true,
+    "trial": true,
+    "minimal_lift_intended": true,
+    "lifted_hold_intended": false,
+    "end_lifted_intended": false,
+    "large_translation_intended": false,
+    "place_intended": true,
+    "bin_insertion_intended": false,
+    "hold_briefly_intended": false,
+    "note": "Minimal lift は、物体を少しだけ持ち上げて短い距離の transport に使う前提です。高く持ち上げる必要はありません。"
+  },
+  "place": {
+    "enabled": true,
+    "trial": true,
+    "minimal_place_intended": true,
+    "nearby_place_intended": true,
+    "short_transport_intended": true,
+    "gripper_open_intended": true,
+    "release_intended": true,
+    "post_release_hold_intended": true,
+    "bin_insertion_intended": false,
+    "large_translation_intended": false,
+    "note": "Minimal place trial では、visible object を close して少しだけ lift し、短い距離だけ transport して nearby に place し、gripper を open して release し、その後に短く保持します。bin insertion は必要ありません。"
+  },
+  "camera": {
+    "setup": "multi_camera",
+    "primary_camera_role": "wrist",
+    "secondary_camera_role": "overhead",
+    "wrist_camera_index": 0,
+    "overhead_camera_index": 1,
+    "wrist_camera_role": "wrist",
+    "overhead_camera_role": "overhead",
+    "mid_replay_capture_enabled": true,
+    "mid_replay_capture_count": 3,
+    "mid_replay_capture": {
+      "enabled": true,
+      "count": 3,
+      "timing": "evenly_spaced_during_replay",
+      "roles": ["wrist", "overhead"]
+    },
+    "wrist_camera_note": "手首カメラは、gripper と物体の近接、把持、transport、release の確認に使います。",
+    "overhead_camera_note": "俯瞰カメラは、全体位置、物体の移動、place の確認に使います。",
+    "note": "multi-camera artifact は wrist と overhead の両方で保存します。mid replay capture は有効ですが replay 前半に寄りやすく、place / release の厳密な時系列 evidence としてはまだ弱いです。legacy root の captures は primary camera である wrist の mirror として扱います。"
+  },
+  "gripper": {
+    "intended_use": true,
+    "note": "この set は object ありの minimal place trial です。pick-and-place benchmark ではなく、bin insertion は intended ではありません。",
+    "replay_arm_only": false,
+    "replay_excluded_action_keys": [],
+    "replay_gripper_action_is_task_objective": true,
+    "replay_action_filter_requested": false,
+    "replay_action_filter_enforced": false,
+    "replay_action_filter_note": "この set では gripper open / release まで task objective に含めるため、action exclusion は要求していません。"
+  },
+  "related_sets": [
+    {
+      "set_id": "simple_arm_only_reach_set_v1",
+      "relation": "prior_arm_only_baseline",
+      "note": "Arm-only reach baseline before any object-present task."
+    },
+    {
+      "set_id": "object_present_arm_only_reach_set_v1",
+      "relation": "prior_object_present_reach",
+      "note": "Object-present reach without contact, grasp, or gripper-close."
+    },
+    {
+      "set_id": "object_pregrasp_arm_only_reach_set_v1",
+      "relation": "prior_pregrasp",
+      "note": "Open-gripper pre-grasp set immediately before the current minimal grasp trial."
+    },
+    {
+      "set_id": "object_grasp_minimal_trial_set_v1",
+      "relation": "prior_minimal_grasp_trial",
+      "note": "Minimal grasp trial set immediately before the current minimal lift trial."
+    },
+    {
+      "set_id": "object_lift_minimal_trial_set_v1",
+      "relation": "prior_minimal_lift_trial",
+      "note": "Minimal lift trial set immediately before the current minimal place trial."
+    }
+  ],
+  "quality_notes": [
+    "145719: place_partial_relocation_observed。before/after artifact では物体が元の地点から別の場所へ移動したことは確認できるが、grasp / lift / transport / release の中間工程は artifact 上では弱い。",
+    "151830: place_partial_weak_mid_evidence。wrapper と mid replay capture は成功しているが、mid frames が replay 前半に寄っており、transport / release の工程 evidence は限定的。",
+    "152437: place_success。minimal place は確認できるが、mid replay capture は replay 前半に寄りやすく、transport / release の時系列 evidence は限定的。"
+  ],
+  "episodes": [
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-place-minimal-trial-20260619-145719",
+      "dataset_root": "results/lerobot_datasets/so101-object-place-minimal-trial-20260619-145719",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-place-minimal-trial-145719-multicam-mid-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-place-minimal-trial-145719-multicam-mid-1",
+      "visual_place_result": "place_partial_relocation_observed",
+      "place_quality_note": "before/after artifact では、ペンが元の地点から別の場所へ移動したことは確認できる。ただし grasp, lift, transport, release の中間工程は artifact 上では弱い。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_place_result": "place_partial_relocation_observed"
+      },
+      "note": "before/after artifact では、ペンが元の地点から別の場所へ移動したことは確認できる。ただし grasp, lift, transport, release の中間工程は artifact 上では弱い。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-place-minimal-trial-20260619-151830",
+      "dataset_root": "results/lerobot_datasets/so101-object-place-minimal-trial-20260619-151830",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-place-minimal-trial-151830-multicam-mid-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-place-minimal-trial-151830-multicam-mid-1",
+      "visual_place_result": "place_partial_weak_mid_evidence",
+      "place_quality_note": "wrapper と mid replay capture は成功している。物体移動は確認できるが、mid frames が replay 前半に寄っており、transport / release の工程 evidence は限定的。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_place_result": "place_partial_weak_mid_evidence"
+      },
+      "note": "wrapper と mid replay capture は成功している。物体移動は確認できるが、mid frames が replay 前半に寄っており、transport / release の工程 evidence は限定的。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-place-minimal-trial-20260619-152437",
+      "dataset_root": "results/lerobot_datasets/so101-object-place-minimal-trial-20260619-152437",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-place-minimal-trial-152437-multicam-mid-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-place-minimal-trial-152437-multicam-mid-1",
+      "visual_place_result": "place_success",
+      "place_quality_note": "minimal place は確認できる。物体を短距離で移動して置けている。ただし mid replay capture は replay 前半に寄っており、transport / release の時系列 evidence は限定的。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_place_result": "place_success"
+      },
+      "note": "minimal place は確認できる。物体を短距離で移動して置けている。ただし mid replay capture は replay 前半に寄っており、transport / release の時系列 evidence は限定的。"
+    }
+  ],
+  "collection_note": "これは usable な minimal place trial set です。reach → object-present reach → pre-grasp → minimal grasp → minimal lift の次の段階として、close / small lift / short transport / nearby place / release を記録します。pick-and-place benchmark や bin insertion ではありません。mid replay capture は有効ですが、現状は replay 前半に寄りやすく、release までの厳密な時系列 evidence としてはまだ弱いです。"
+}

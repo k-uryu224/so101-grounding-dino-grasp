@@ -1,0 +1,10 @@
+{
+  "config_name": "episode_target_map_template",
+  "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged",
+  "target_names": [
+    "pen",
+    "white_box"
+  ],
+  "episode_targets": {},
+  "note": "Fill this manually after checking each episode. Do not guess episode labels."
+}

@@ -1,0 +1,45 @@
+{
+  "config_name": "act_object_target_grasp_v1_10demo_200step",
+  "set_name": "object_target_grasp_v1_10demo_set",
+  "policy_type": "ACT",
+  "training_host": "cicero",
+  "training_device": "cuda",
+  "gpu_name": "NVIDIA RTX 6000 Ada, 49GB",
+  "dataset_repo_id": "k-uryu/so101-object-target-grasp-v1-10demo-merged",
+  "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged",
+  "merged_dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged",
+  "policy_repo_id": "k-uryu/so101-act-object-target-grasp-v1-10demo-200step",
+  "command": "./.venv/bin/lerobot-train --dataset.repo_id=k-uryu/so101-object-target-grasp-v1-10demo-merged --dataset.root=results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged --policy.type=act --policy.repo_id=k-uryu/so101-act-object-target-grasp-v1-10demo-200step --policy.push_to_hub=false --steps=200 --batch_size=8 --output_dir=results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run --save_freq=100 --wandb.enable=false",
+  "status": "success",
+  "completed_steps": 200,
+  "batch_size": 8,
+  "effective_batch_size": 8,
+  "dataset_num_frames": 6600,
+  "dataset_num_episodes": 10,
+  "num_learnable_params": 40171718,
+  "checkpoint_100_path": "results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000100/pretrained_model/model.safetensors",
+  "checkpoint_200_path": "results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000200/pretrained_model/model.safetensors",
+  "pretrained_model_path": "results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000200/pretrained_model",
+  "model_path": "results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000200/pretrained_model/model.safetensors",
+  "train_config_path": "results/so101_lab/act_train/object_target_grasp_v1_10demo_act_200step_run/checkpoints/000200/pretrained_model/train_config.json",
+  "hub_push": false,
+  "wandb": false,
+  "mac_checkpoint_returned": true,
+  "mac_policy_load_status": "success",
+  "mac_dummy_inference_status": "success",
+  "dummy_action_shape": [
+    1,
+    6
+  ],
+  "known_warnings": [
+    "Device 'None' is not available. Switching to 'cuda'. on cicero.",
+    "Device 'cuda' is not available. Switching to 'mps'. on Mac.",
+    "Unknown fields in DatasetInfo: ['repo_id']. These will be ignored.",
+    "Current policy is state-only and trained from only 10 demos; use as pipeline/safety validation, not final performance evidence."
+  ],
+  "next_steps": [
+    "この checkpoint を基準点として残す。",
+    "本格的な性能主張ではなく、checkpoint 回収と Mac load / dummy inference の再現性証跡として扱う。"
+  ],
+  "notes": "cicero で 200 step まで学習し、Mac に checkpoint を回収して `ACTPolicy.from_pretrained` と dummy inference まで確認した記録です。"
+}

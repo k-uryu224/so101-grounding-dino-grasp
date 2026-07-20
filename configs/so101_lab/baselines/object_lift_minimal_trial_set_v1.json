@@ -1,0 +1,155 @@
+{
+  "set_id": "object_lift_minimal_trial_set_v1",
+  "status": "usable_trial_set",
+  "task_type": "object_lift_minimal_trial",
+  "task_instruction": "Move to the visible object, close the gripper, lift it slightly, and hold it lifted until the episode ends.",
+  "total_episodes": 3,
+  "adopted_usable_count": 3,
+  "lift_success_count": 2,
+  "lift_observed_count": 3,
+  "object_present": true,
+  "object": {
+    "present": true,
+    "description": "visible object used as the minimal lift target",
+    "placement_notes": "Object was placed near the intended minimal lift target. The task is to approach the object, close the gripper, lift it slightly, and hold it lifted until the episode ends."
+  },
+  "grasp": {
+    "enabled": true,
+    "trial": true,
+    "gripper_close_intended": true,
+    "grasp_intended": true,
+    "lift_intended": true,
+    "place_intended": false,
+    "hold_briefly_intended": true,
+    "note": "この grasp は minimal lift の前提条件です。task objective には gripper close、少しの lift、短い保持が含まれます。"
+  },
+  "lift": {
+    "enabled": true,
+    "trial": true,
+    "minimal_lift_intended": true,
+    "lifted_hold_intended": true,
+    "end_lifted_intended": true,
+    "large_translation_intended": false,
+    "place_intended": false,
+    "bin_insertion_intended": false,
+    "hold_briefly_intended": true,
+    "note": "Minimal lift trial では、visible object に近づき、gripper を close して、少し持ち上げ、持ち上げた状態で保持します。object を place する必要はありません。"
+  },
+  "camera": {
+    "setup": "multi_camera",
+    "primary_camera_role": "wrist",
+    "wrist_camera_index": 0,
+    "overhead_camera_index": 1,
+    "wrist_camera_role": "wrist",
+    "overhead_camera_role": "overhead",
+    "wrist_camera_note": "手首カメラは、gripper と物体の近接、把持、持ち上げ状態の確認に使います。",
+    "overhead_camera_note": "俯瞰カメラは、全体位置、物体の移動、持ち上げ状態の確認に使います。",
+    "note": "multi-camera artifact は wrist と overhead の両方で保存します。legacy root の captures は primary camera である wrist の mirror として扱います。"
+  },
+  "gripper": {
+    "intended_use": true,
+    "note": "この set は object ありの minimal lift trial です。pick-and-place dataset ではなく、lift / place / bin insertion は intended ではありません。",
+    "replay_arm_only": false,
+    "replay_excluded_action_keys": [],
+    "replay_gripper_action_is_task_objective": true,
+    "replay_action_filter_requested": false,
+    "replay_action_filter_enforced": false,
+    "replay_action_filter_note": "この set では gripper close を task objective の一部として使うため、action exclusion は要求していません。"
+  },
+  "related_sets": [
+    {
+      "set_id": "simple_arm_only_reach_set_v1",
+      "relation": "prior_arm_only_baseline",
+      "note": "Arm-only reach baseline before any object-present task."
+    },
+    {
+      "set_id": "object_present_arm_only_reach_set_v1",
+      "relation": "prior_object_present_reach",
+      "note": "Object-present reach without contact, grasp, or gripper-close."
+    },
+    {
+      "set_id": "object_pregrasp_arm_only_reach_set_v1",
+      "relation": "prior_pregrasp",
+      "note": "Open-gripper pre-grasp set immediately before the current minimal grasp trial."
+    },
+    {
+      "set_id": "object_grasp_minimal_trial_set_v1",
+      "relation": "prior_minimal_grasp_trial",
+      "note": "Minimal grasp trial set immediately before the current minimal lift trial."
+    }
+  ],
+  "quality_notes": [
+    "143659: lift_observed_hold_unverified。実機目視では物体の持ち上げを確認したが、after artifact は下ろした後の状態で、持ち上げ状態の brief hold は artifact では確認できません。",
+    "144213: lift_success。持ち上げ状態を artifact で確認できています。",
+    "144644: lift_success_tilted_hold。持ち上げと保持は確認できましたが、保持中にやや傾きが見られます。"
+  ],
+  "episodes": [
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-lift-minimal-trial-20260619-143659",
+      "dataset_root": "results/lerobot_datasets/so101-object-lift-minimal-trial-20260619-143659",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-lift-minimal-trial-143659-multicam-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-lift-minimal-trial-143659-multicam-1",
+      "visual_lift_result": "lift_observed_hold_unverified",
+      "lift_quality_note": "実機目視では物体の持ち上げを確認したが、after artifact は下ろした後の状態だったため、持ち上げ状態での brief hold は artifact では確認できない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_lift_result": "lift_observed_hold_unverified"
+      },
+      "note": "実機目視では物体の持ち上げを確認したが、after artifact は下ろした後の状態だったため、持ち上げ状態での brief hold は artifact では確認できない。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-lift-minimal-trial-20260619-144213",
+      "dataset_root": "results/lerobot_datasets/so101-object-lift-minimal-trial-20260619-144213",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-lift-minimal-trial-144213-multicam-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-lift-minimal-trial-144213-multicam-1",
+      "visual_lift_result": "lift_success",
+      "lift_quality_note": "物体を持ち上げ、持ち上げ状態を after artifact でも確認できた。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_lift_result": "lift_success"
+      },
+      "note": "物体を持ち上げ、持ち上げ状態を after artifact でも確認できた。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_trial",
+      "dataset_repo_id": "k-uryu/so101-object-lift-minimal-trial-20260619-144644",
+      "dataset_root": "results/lerobot_datasets/so101-object-lift-minimal-trial-20260619-144644",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-lift-minimal-trial-144644-multicam-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-lift-minimal-trial-144644-multicam-1",
+      "visual_lift_result": "lift_success_tilted_hold",
+      "lift_quality_note": "物体を持ち上げて保持できたが、保持中にやや傾きが見られた。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "object_present": true,
+        "visual_lift_result": "lift_success_tilted_hold"
+      },
+      "note": "物体を持ち上げて保持できたが、保持中にやや傾きが見られた。"
+    }
+  ],
+  "collection_note": "これは usable な minimal lift trial set です。pick-and-place dataset ではなく、各 episode は close + small lift + lifted hold を記録し、place / bin insertion は含みません。"
+}

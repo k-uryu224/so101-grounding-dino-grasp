@@ -45,6 +45,8 @@ from .configuration_opencv import ColorMode, OpenCVCameraConfig
 # When you change the USB port or reboot the computer, the operating system might
 # treat the same cameras as new devices. Thus we select a higher bound to search indices.
 MAX_OPENCV_INDEX = 60
+CONNECT_MAX_RETRIES = 3
+CONNECT_RETRY_SLEEP_S = 1.0
 
 logger = logging.getLogger(__name__)
 
@@ -155,6 +157,27 @@ class OpenCVCamera(Camera):
         # blocking in multi-threaded applications, especially during data collection.
         cv2.setNumThreads(1)
 
+        last_error: Exception | None = None
+        for attempt in range(1, CONNECT_MAX_RETRIES + 1):
+            try:
+                logger.info("%s connect attempt %s/%s", self, attempt, CONNECT_MAX_RETRIES)
+                self._connect_once(warmup=warmup)
+                logger.info(f"{self} connected.")
+                return
+            except Exception as exc:
+                last_error = exc
+                logger.warning("%s connect attempt %s/%s failed: %s", self, attempt, CONNECT_MAX_RETRIES, exc)
+                self._reset_connection_state()
+                if attempt < CONNECT_MAX_RETRIES:
+                    time.sleep(CONNECT_RETRY_SLEEP_S)
+
+        if last_error is None:
+            raise ConnectionError(f"{self} failed to connect for an unknown reason.")
+        raise ConnectionError(
+            f"{self} failed after {CONNECT_MAX_RETRIES} connect attempts. Last error: {last_error}"
+        ) from last_error
+
+    def _connect_once(self, *, warmup: bool) -> None:
         self.videocapture = cv2.VideoCapture(self.index_or_path, self.backend)
 
         if not self.videocapture.isOpened():
@@ -176,7 +199,15 @@ class OpenCVCamera(Camera):
                 if self.latest_frame is None:
                     raise ConnectionError(f"{self} failed to capture frames during warmup.")
 
-        logger.info(f"{self} connected.")
+    def _reset_connection_state(self) -> None:
+        self._stop_read_thread()
+        if self.videocapture is not None:
+            self.videocapture.release()
+            self.videocapture = None
+        with self.frame_lock:
+            self.latest_frame = None
+            self.latest_timestamp = None
+            self.new_frame_event.clear()
 
     @check_if_not_connected
     def _configure_capture_settings(self) -> None:

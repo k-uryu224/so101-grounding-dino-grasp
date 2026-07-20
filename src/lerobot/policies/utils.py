@@ -22,6 +22,7 @@ import torch
 from torch import nn
 
 from lerobot.configs import FeatureType, PolicyFeature, PreTrainedConfig
+from lerobot.research.so101_act_rollout_adapter import ensure_observation_environment_state
 from lerobot.types import PolicyAction, RobotAction, RobotObservation
 from lerobot.utils.constants import ACTION, OBS_STR
 from lerobot.utils.feature_utils import build_dataset_frame
@@ -123,6 +124,7 @@ def prepare_observation_for_inference(
         inference, residing on the target device. Image tensors are reshaped
         to (C, H, W) and normalized to a [0, 1] range.
     """
+    observation = ensure_observation_environment_state(observation)
     for name in observation:
         observation[name] = torch.from_numpy(observation[name])
         if "image" in name:

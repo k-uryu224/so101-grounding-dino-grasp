@@ -1,0 +1,85 @@
+{
+  "server_address": "localhost:8080",
+  "policy_type": "smolvla",
+  "pretrained_name_or_path": "/home/k-uryu/work/lerobot/results/so101_lab/smolvla_train/sponge_block_grasp_20eps_1000step/checkpoints/001000/pretrained_model",
+  "policy_device": "cuda:0",
+  "client_device": "cpu",
+  "actions_per_chunk": 10,
+  "chunk_size_threshold": 0.5,
+  "fps": 10,
+  "aggregate_fn_name": "weighted_average",
+  "task": "pick up the sponge block",
+  "rename_map": {
+    "observation.images.overhead": "observation.images.camera1",
+    "observation.images.side": "observation.images.camera2",
+    "observation.images.wrist": "observation.images.camera3"
+  },
+  "duplicate_image_map": {},
+  "debug_visualize_queue_size": false,
+  "robot": {
+    "type": "so101_follower",
+    "camera_mode": "mixed_zmq",
+    "port": "/dev/cu.usbmodem5C4C1285061",
+    "id": "so101_follower",
+    "skip_motor_check": true,
+    "disable_torque_on_disconnect": true,
+    "use_degrees": true,
+    "cameras": {
+      "side": {
+        "type": "zmq",
+        "source": "local_zmq",
+        "server_address": "127.0.0.1",
+        "port": 5561,
+        "camera_name": "side",
+        "width": 640,
+        "height": 480,
+        "fps": 10,
+        "warmup_s": 5,
+        "timeout_ms": 5000,
+        "local_capture": {
+          "index_or_path": 0,
+          "width": 640,
+          "height": 480,
+          "capture_fps": 30,
+          "publish_fps": 10,
+          "warmup_s": 5
+        }
+      },
+      "wrist": {
+        "type": "zmq",
+        "source": "local_zmq",
+        "server_address": "127.0.0.1",
+        "port": 5560,
+        "camera_name": "wrist",
+        "width": 640,
+        "height": 480,
+        "fps": 10,
+        "warmup_s": 5,
+        "timeout_ms": 5000,
+        "local_capture": {
+          "index_or_path": 1,
+          "width": 640,
+          "height": 480,
+          "capture_fps": 30,
+          "publish_fps": 10,
+          "warmup_s": 5
+        }
+      },
+      "overhead": {
+        "type": "zmq",
+        "source": "remote_zmq",
+        "server_address": "192.168.11.3",
+        "port": 5562,
+        "camera_name": "overhead",
+        "width": 640,
+        "height": 480,
+        "fps": 10,
+        "warmup_s": 5,
+        "timeout_ms": 5000
+      }
+    }
+  },
+  "debug_action_flow": true,
+  "max_control_steps": 100,
+  "max_runtime_s": 15
+}

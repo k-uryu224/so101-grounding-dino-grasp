@@ -1,0 +1,139 @@
+{
+  "config_name": "act_object_target_grasp_v1_10demo_smoke",
+  "task_type": "object_target_grasp",
+  "set_name": "object_target_grasp_v1_10demo_set",
+  "policy_type": "ACT",
+  "mode": "smoke_train",
+  "is_full_training": false,
+  "baseline_config_path": "configs/so101_lab/baselines/object_target_grasp_v1_10demo_set.json",
+  "training_manifest_path": "configs/so101_lab/training_manifests/object_target_grasp_v1_10demo_manifest.json",
+  "act_dataset_prep_audit_path": "results/so101_lab/act_dataset_prep_audit/object_target_grasp_v1_10demo_act_dataset_prep_audit.json",
+  "merged_dataset_repo_id": "k-uryu/so101-object-target-grasp-v1-10demo-merged",
+  "merged_dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged",
+  "train_runs": [
+    "replay-object-target-grasp-pen-163116-multicam-frac-safe-1",
+    "replay-object-target-grasp-eraser-172344-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-173056-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-173717-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-174124-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-174823-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-175304-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-175711-multicam-frac-safe-1"
+  ],
+  "val_runs": [
+    "replay-object-target-grasp-white-box-180017-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-180549-multicam-frac-safe-1"
+  ],
+  "train_count": 8,
+  "val_count": 2,
+  "train_cli_entrypoint": "lerobot-train",
+  "train_cli_help_path": "results/so101_lab/act_smoke_train/lerobot_train_help_direct_venv.txt",
+  "smoke_policy_repo_id": "k-uryu/so101-act-object-target-grasp-v1-10demo-smoke",
+  "command_status": "likely_candidate",
+  "target_balance": {
+    "pen": 5,
+    "white_box": 5
+  },
+  "train_target_balance": {
+    "pen": 4,
+    "white_box": 4
+  },
+  "val_target_balance": {
+    "pen": 1,
+    "white_box": 1
+  },
+  "observation_mapping": {
+    "observation.state": "observation.state",
+    "action": "action",
+    "task_instruction": "task_instruction / target_instruction",
+    "target_label": "target_label",
+    "distractor_labels_json": "distractor_labels_json"
+  },
+  "action_mapping": {
+    "action": "action"
+  },
+  "camera_mapping": {
+    "wrist": "wrapper_artifact_only",
+    "overhead": "wrapper_artifact_only"
+  },
+  "target_condition_keys": [
+    "target_condition_enabled",
+    "target_label",
+    "target_instruction",
+    "target_condition_type",
+    "distractor_labels_json",
+    "multi_object_scene",
+    "wrong_object_evaluation",
+    "target_condition_note",
+    "visual_target_grasp_result",
+    "target_grasp_quality_note"
+  ],
+  "recommended_batch_size": 2,
+  "recommended_num_steps": 10,
+  "recommended_eval_interval": 10,
+  "recommended_save_interval": 10,
+  "expected_limitations": [
+    "This is a smoke config, not full ACT training.",
+    "The camera mapping is metadata-oriented; the current dataset prep audit confirms wrapper-level wrist/overhead roles, not dataset image keys.",
+    "The 10 demo set still needs a merged training source or equivalent dataset preparation before any actual lerobot-train run.",
+    "The command candidate below must be checked against lerobot-train --help before execution."
+  ],
+  "success_criteria": [
+    "The fixed 10-demo set can be resolved by the smoke plan.",
+    "Train / val split is balanced by target label.",
+    "The ACT command candidate can be written without blocking issues.",
+    "The mapping summary is explicit enough to start a minimal training pipeline."
+  ],
+  "failure_criteria": [
+    "Any blocking issue appears in the dataset prep audit.",
+    "The split cannot be built with pen / white_box balance.",
+    "The training source cannot be described without inventing missing camera/image keys."
+  ],
+  "smoke_command_candidates": [
+    {
+      "candidate": true,
+      "command": "./.venv/bin/lerobot-train --dataset.repo_id=k-uryu/so101-object-target-grasp-v1-10demo-merged --dataset.root=results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged --policy.repo_id=k-uryu/so101-act-object-target-grasp-v1-10demo-smoke --policy.push_to_hub=false --steps=10 --batch_size=2 --output_dir=results/so101_lab/act_smoke_train/object_target_grasp_v1_10demo_act_smoke_run --save_freq=10 --wandb.enable=false",
+      "notes": "これは実際に 10 step 完走した primary command です。dataset.episodes は外しています。",
+      "assumptions": {
+        "policy.max_steps": 10,
+        "policy.batch_size": 2,
+        "policy.output_dir": "results/so101_lab/act_smoke_train/object_target_grasp_v1_10demo_act_smoke_run",
+        "policy.save_steps": 10,
+        "policy.report_to": "none",
+        "policy.resume": false,
+        "policy.repo_id": "k-uryu/so101-act-object-target-grasp-v1-10demo-smoke",
+        "policy.push_to_hub": false,
+        "steps": 10,
+        "batch_size": 2,
+        "output_dir": "results/so101_lab/act_smoke_train/object_target_grasp_v1_10demo_act_smoke_run",
+        "save_freq": 10,
+        "wandb.enable": false
+      }
+    },
+    {
+      "candidate": false,
+      "command": "./.venv/bin/lerobot-train --dataset.repo_id=k-uryu/so101-object-target-grasp-v1-10demo-merged --dataset.root=results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged --policy.repo_id=k-uryu/so101-act-object-target-grasp-v1-10demo-smoke --policy.push_to_hub=false '--dataset.episodes=[0,1,2,3,4,5,6,7,8,9]' --steps=10 --batch_size=2 --output_dir=results/so101_lab/act_smoke_train/object_target_grasp_v1_10demo_act_smoke_run --save_freq=10 --wandb.enable=false",
+      "notes": "optional candidate command です。zsh では dataset.episodes をクオートしてください。",
+      "assumptions": {
+        "policy.max_steps": 10,
+        "policy.batch_size": 2,
+        "policy.output_dir": "results/so101_lab/act_smoke_train/object_target_grasp_v1_10demo_act_smoke_run",
+        "policy.save_steps": 10,
+        "policy.report_to": "none",
+        "policy.resume": false,
+        "policy.repo_id": "k-uryu/so101-act-object-target-grasp-v1-10demo-smoke",
+        "policy.push_to_hub": false,
+        "steps": 10,
+        "batch_size": 2,
+        "output_dir": "results/so101_lab/act_smoke_train/object_target_grasp_v1_10demo_act_smoke_run",
+        "save_freq": 10,
+        "wandb.enable": false,
+        "dataset.episodes": "[0,1,2,3,4,5,6,7,8,9]",
+        "zsh_quote_required": true
+      }
+    }
+  ],
+  "missing_requirements_json": [],
+  "next_required_step": "record_smoke_result",
+  "notes": "ACT smoke training は 10 step 完走し、checkpoint まで保存済みです。"
+}

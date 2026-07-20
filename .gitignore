@@ -165,6 +165,14 @@ wandb/
 # Data folders
 data/
 outputs/
+results/
+reports/
+
+# Local robotics bring-up scratch files
+camera1,
+camera2
+camera3
+test_camera.py
 
 # Translations
 *.mo

@@ -1,0 +1,44 @@
+{
+  "task_type": "object_target_grasp",
+  "goal": "grasp the specified target object and lift it slightly",
+  "inputs": {
+    "visual_observation": ["wrist", "overhead"],
+    "target_condition": ["target_label", "optional_target_point", "optional_bbox"],
+    "robot_state": [
+      "shoulder_pan.pos",
+      "shoulder_lift.pos",
+      "elbow_flex.pos",
+      "wrist_flex.pos",
+      "wrist_roll.pos",
+      "gripper.pos"
+    ]
+  },
+  "outputs": {
+    "action": [
+      "shoulder_pan.pos",
+      "shoulder_lift.pos",
+      "elbow_flex.pos",
+      "wrist_flex.pos",
+      "wrist_roll.pos",
+      "gripper.pos"
+    ]
+  },
+  "success_labels": [
+    "target_grasp_success",
+    "target_lift_success",
+    "wrong_object_grasped",
+    "no_grasp",
+    "pushed_object",
+    "dropped_object",
+    "partial_contact"
+  ],
+  "evaluation_metrics": [
+    "target_selection_accuracy",
+    "grasp_success_rate",
+    "lift_success_rate",
+    "wrong_object_rate",
+    "no_grasp_rate",
+    "drop_rate"
+  ],
+  "notes": "This is the main downstream task for Physical AI research. The robot must select the specified target object and execute a grasp and slight lift."
+}

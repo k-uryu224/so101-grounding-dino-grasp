@@ -31,19 +31,49 @@ from lerobot.utils.utils import log_say
 
 from ..configs import SentryStrategyConfig
 from ..context import RolloutContext
-from .core import RolloutStrategy, estimate_max_episode_seconds, safe_push_to_hub, send_next_action
+from .core import RolloutStrategy, resolve_episode_duration_seconds, safe_push_to_hub, send_next_action
 
 logger = logging.getLogger(__name__)
+
+
+def resolve_sentry_max_saved_episodes(dataset) -> int | None:
+    """Return the maximum number of episodes sentry should save, if configured.
+
+    ``dataset.num_episodes`` acts as the stopping condition for sentry.
+    A non-positive or missing value means "run until shutdown".
+    """
+    if dataset is None:
+        return None
+
+    num_episodes = getattr(dataset, "num_episodes", None)
+    try:
+        if num_episodes is not None and int(num_episodes) > 0:
+            return int(num_episodes)
+    except (TypeError, ValueError):
+        logger.warning("Invalid dataset.num_episodes=%r; running until shutdown", num_episodes)
+    return None
+
+
+def should_submit_sentry_background_push(
+    *,
+    push_to_hub: bool,
+    upload_every_n_episodes: int,
+    episodes_since_push: int,
+) -> bool:
+    """Return True when sentry should queue a background Hub push."""
+    return push_to_hub and upload_every_n_episodes > 0 and episodes_since_push >= upload_every_n_episodes
 
 
 class SentryStrategy(RolloutStrategy):
     """Continuous autonomous rollout with always-on recording.
 
-    Episode duration is derived from camera resolution, FPS, and
-    ``DEFAULT_VIDEO_FILE_SIZE_IN_MB`` so that each saved episode
-    produces a video file that has crossed the chunk-size boundary.
-    This keeps ``push_to_hub`` efficient — it uploads complete video
-    files rather than re-uploading a still-growing one.
+    Episode duration is derived from ``dataset.episode_time_s`` when it
+    is provided.  Otherwise it falls back to a conservative estimate
+    from camera resolution, FPS, and ``DEFAULT_VIDEO_FILE_SIZE_IN_MB``
+    so that each saved episode produces a video file that has crossed
+    the chunk-size boundary.  This keeps ``push_to_hub`` efficient —
+    it uploads complete video files rather than re-uploading a
+    still-growing one.
 
     The dataset is pushed to the Hub via a bounded single-worker executor
     so no push is ever silently dropped and exactly one push runs at a
@@ -65,19 +95,33 @@ class SentryStrategy(RolloutStrategy):
         self._pending_push: Future | None = None
         self._needs_push = Event()
         self._episode_lock = Lock()
+        self._push_enabled = False
+        self._upload_every_n_episodes = config.upload_every_n_episodes
+        self._max_saved_episodes: int | None = None
 
     def setup(self, ctx: RolloutContext) -> None:
         """Initialise the inference engine and background push executor."""
         self._init_engine(ctx)
-        self._push_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sentry-push")
         target_mb = self.config.target_video_file_size_mb or DEFAULT_VIDEO_FILE_SIZE_IN_MB
-        self._episode_duration_s = estimate_max_episode_seconds(
-            ctx.data.dataset_features, ctx.runtime.cfg.fps, target_size_mb=target_mb
+        self._episode_duration_s = resolve_episode_duration_seconds(
+            ctx.runtime.cfg.dataset,
+            ctx.data.dataset_features,
+            ctx.runtime.cfg.fps,
+            target_size_mb=target_mb,
         )
+        self._max_saved_episodes = resolve_sentry_max_saved_episodes(ctx.runtime.cfg.dataset)
+        self._push_enabled = bool(ctx.runtime.cfg.dataset and ctx.runtime.cfg.dataset.push_to_hub)
+        self._upload_every_n_episodes = self.config.upload_every_n_episodes if self._push_enabled else 0
+        if self._push_enabled:
+            self._push_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sentry-push")
+        else:
+            self._push_executor = None
         logger.info(
-            "Sentry strategy ready (episode_duration=%.0fs, upload_every=%d eps)",
+            "Sentry strategy ready (episode_duration=%.0fs, upload_every=%d eps, push_to_hub=%s, max_saved_episodes=%s)",
             self._episode_duration_s,
-            self.config.upload_every_n_episodes,
+            self._upload_every_n_episodes,
+            self._push_enabled,
+            self._max_saved_episodes if self._max_saved_episodes is not None else "unbounded",
         )
 
     def run(self, ctx: RolloutContext) -> None:
@@ -98,6 +142,7 @@ class SentryStrategy(RolloutStrategy):
         start_time = time.perf_counter()
         episode_start = time.perf_counter()
         episodes_since_push = 0
+        episode_has_frames = False
         task_str = cfg.dataset.single_task if cfg.dataset else cfg.task
         logger.info("Sentry recording started (episode_duration=%.0fs)", episode_duration_s)
 
@@ -128,6 +173,7 @@ class SentryStrategy(RolloutStrategy):
                         # artifacts on disk.  The two operate on disjoint state, so
                         # ``add_frame`` does not need ``_episode_lock``.
                         dataset.add_frame(frame)
+                        episode_has_frames = True
 
                     # Episode rotation derived from video file-size target.
                     # The duration is a conservative estimate so the actual
@@ -135,26 +181,45 @@ class SentryStrategy(RolloutStrategy):
                     # keeping push_to_hub efficient (uploads complete files).
                     elapsed = time.perf_counter() - episode_start
                     if elapsed >= episode_duration_s:
-                        # ``save_episode`` finalises the in-progress episode and
-                        # flushes it to disk; ``_episode_lock`` serialises this with
-                        # ``push_to_hub`` (run in the background executor) so the
-                        # pusher never reads a half-written episode.
-                        with self._episode_lock:
-                            dataset.save_episode()
-                        episodes_since_push += 1
-                        self._needs_push.set()
-                        logger.info(
-                            "Episode saved (total: %d, elapsed: %.1fs)",
-                            dataset.num_episodes,
-                            elapsed,
-                        )
-                        log_say(f"Episode {dataset.num_episodes} saved", play_sounds)
+                        if episode_has_frames:
+                            # ``save_episode`` finalises the in-progress episode and
+                            # flushes it to disk; ``_episode_lock`` serialises this with
+                            # ``push_to_hub`` (run in the background executor) so the
+                            # pusher never reads a half-written episode.
+                            with self._episode_lock:
+                                dataset.save_episode()
+                            episode_has_frames = False
+                            episodes_since_push += 1
+                            if self._push_enabled:
+                                self._needs_push.set()
+                            logger.info(
+                                "Episode saved (total: %d, elapsed: %.1fs)",
+                                dataset.num_episodes,
+                                elapsed,
+                            )
+                            log_say(f"Episode {dataset.num_episodes} saved", play_sounds)
 
-                        if episodes_since_push >= self.config.upload_every_n_episodes:
-                            self._background_push(dataset, cfg)
-                            episodes_since_push = 0
+                            if self._max_saved_episodes is not None and dataset.num_episodes >= self._max_saved_episodes:
+                                logger.info(
+                                    "Reached dataset.num_episodes limit (%d); stopping sentry recording",
+                                    self._max_saved_episodes,
+                                )
+                                break
 
-                        episode_start = time.perf_counter()
+                            if should_submit_sentry_background_push(
+                                push_to_hub=self._push_enabled,
+                                upload_every_n_episodes=self._upload_every_n_episodes,
+                                episodes_since_push=episodes_since_push,
+                            ):
+                                self._background_push(dataset, cfg)
+                                episodes_since_push = 0
+
+                            episode_start = time.perf_counter()
+                        else:
+                            logger.info(
+                                "Episode duration elapsed before any frames were recorded; resetting timer"
+                            )
+                            episode_start = time.perf_counter()
 
                     dt = time.perf_counter() - loop_start
                     if (sleep_t := control_interval - dt) > 0:
@@ -167,9 +232,11 @@ class SentryStrategy(RolloutStrategy):
             finally:
                 logger.info("Sentry control loop ended — saving final episode")
                 with contextlib.suppress(Exception):
-                    with self._episode_lock:
-                        dataset.save_episode()
-                    self._needs_push.set()
+                    if episode_has_frames:
+                        with self._episode_lock:
+                            dataset.save_episode()
+                        if self._push_enabled:
+                            self._needs_push.set()
 
     def teardown(self, ctx: RolloutContext) -> None:
         """Flush pending pushes, finalise the dataset, and disconnect hardware."""
@@ -186,7 +253,7 @@ class SentryStrategy(RolloutStrategy):
         if ctx.data.dataset is not None:
             logger.info("Finalizing dataset...")
             ctx.data.dataset.finalize()
-            if self._needs_push.is_set() and ctx.runtime.cfg.dataset and ctx.runtime.cfg.dataset.push_to_hub:
+            if self._push_enabled and self._needs_push.is_set() and ctx.runtime.cfg.dataset:
                 logger.info("Pushing final dataset to hub...")
                 if safe_push_to_hub(
                     ctx.data.dataset,

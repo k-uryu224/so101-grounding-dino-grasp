@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "target_profile": "blue_marked_sponge",
+  "camera_profile": "overhead_only_vla_receiver",
+  "pre_primitive": "reach_start_pose_pen_v1",
+  "vectors": {
+    "move_forward_tiny": {
+      "marker_dx_px": -70.0,
+      "marker_dy_px": 2.5
+    },
+    "move_left_small": {
+      "marker_dx_px": 1.5,
+      "marker_dy_px": 21.0
+    },
+    "move_right_small": {
+      "marker_dx_px": 0.0,
+      "marker_dy_px": -39.5
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "default_target_profile": "blue_whiteboard_pen",
+  "profiles": {
+    "blue_whiteboard_pen": {
+      "target_label": "pen",
+      "color_hint": "blue",
+      "shape_mode": "elongated",
+      "use_blue_support": true,
+      "min_area_px": 200,
+      "max_area_px": 8000,
+      "min_aspect_ratio": 1.75,
+      "max_aspect_ratio": 12.0,
+      "lock_roi": {
+        "x_min_ratio": 0.2,
+        "x_max_ratio": 0.8,
+        "y_min_ratio": 0.15,
+        "y_max_ratio": 0.85
+      },
+      "overlap_margin_x_px": 80,
+      "overlap_margin_y_px": 260
+    },
+    "blue_marked_sponge": {
+      "target_label": "blue marked sponge",
+      "calibration_pre_primitive": "reach_start_pose_pen_v1",
+      "approach_pre_primitive": "reach_start_pose_pen_v1",
+      "image_center_px": {
+        "x": 320,
+        "y": 240
+      },
+      "target_bbox_shrink_for_grasp": {
+        "enabled": true,
+        "scale_x": 0.55,
+        "scale_y": 0.55,
+        "anchor": "center"
+      },
+      "color_hint": "blue",
+      "shape_mode": "blob_or_rect",
+      "use_blue_support": true,
+      "min_area_px": 100,
+      "max_area_px": 12000,
+      "min_aspect_ratio": 0.4,
+      "max_aspect_ratio": 4.0,
+      "lock_roi": {
+        "x_min_ratio": 0.2,
+        "x_max_ratio": 0.8,
+        "y_min_ratio": 0.15,
+        "y_max_ratio": 0.85
+      },
+      "overlap_margin_x_px": 25,
+      "overlap_margin_y_px": 45,
+      "stop_dx_threshold_px": 30,
+      "stop_dy_threshold_px": 45,
+      "overlap_margin_x_ratio": 0.039,
+      "overlap_margin_y_ratio": 0.094,
+      "stop_dx_threshold_ratio": 0.047,
+      "stop_dy_threshold_ratio": 0.094,
+      "radial_grasp_target_correction": {
+        "enabled": true,
+        "direction": "away_from_image_center",
+        "radius_points": [
+          {
+            "radius_px": 0,
+            "offset_px": 0
+          },
+          {
+            "radius_px": 40,
+            "offset_px": 10
+          },
+          {
+            "radius_px": 80,
+            "offset_px": 28
+          },
+          {
+            "radius_px": 120,
+            "offset_px": 42
+          },
+          {
+            "radius_px": 180,
+            "offset_px": 55
+          },
+          {
+            "radius_px": 260,
+            "offset_px": 70
+          }
+        ],
+        "max_offset_px": 75
+      }
+    }
+  }
+}

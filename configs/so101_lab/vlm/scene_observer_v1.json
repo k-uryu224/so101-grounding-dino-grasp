@@ -1,0 +1,28 @@
+{
+  "config_name": "scene_observer_v1",
+  "vlm_backend": "mock",
+  "task_type": "object_target_grasp",
+  "mode": "mock_scene_observer",
+  "schema_name": "so101_vlm_scene_observation_v1",
+  "task_instruction": "Grasp the pen.",
+  "target_name": "pen",
+  "required_fields": [
+    "target_name",
+    "target_visible",
+    "target_location",
+    "distractors",
+    "confidence",
+    "recommended_action",
+    "risk_notes"
+  ],
+  "example_response": {
+    "target_name": "pen",
+    "target_visible": true,
+    "target_location": "front center",
+    "distractors": ["white_box"],
+    "confidence": 0.82,
+    "recommended_action": "approach target from above",
+    "risk_notes": ["target is close to distractor"]
+  },
+  "notes": "この config は VLM API 接続前の mockable scene observer 用です。画像入力は将来追加し、まずは task_instruction と target_name と image_path を JSON で保存できることを確認します。実VLM は phase 3 で Ollama 互換 endpoint に接続します。"
+}

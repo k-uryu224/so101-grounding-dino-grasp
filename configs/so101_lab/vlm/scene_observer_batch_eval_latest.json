@@ -1,0 +1,41 @@
+{
+  "config_name": "scene_observer_batch_eval_latest",
+  "vlm_backend": "pasaana",
+  "ollama_endpoint_env": "SO101_VLM_ENDPOINT",
+  "vlm_model_env": "SO101_VLM_MODEL",
+  "default_ollama_endpoint": "http://localhost:11434/api/chat",
+  "default_vlm_model": "llava:latest",
+  "generated_at": "2026-06-22T15:14:04.463513",
+  "image_dir": "results/so101_lab/vlm/scene_images",
+  "targets": [
+    "pen",
+    "white_box"
+  ],
+  "limit_per_target": 2,
+  "samples": [
+    {
+      "sample_id": "pen_overhead_eval_2_20260622_150927",
+      "task_instruction": "Grasp the pen.",
+      "target_name": "pen",
+      "image_path": "results/so101_lab/vlm/scene_images/pen_overhead_eval_2_20260622_150927.png"
+    },
+    {
+      "sample_id": "pen_overhead_eval_1_20260622_150922",
+      "task_instruction": "Grasp the pen.",
+      "target_name": "pen",
+      "image_path": "results/so101_lab/vlm/scene_images/pen_overhead_eval_1_20260622_150922.png"
+    },
+    {
+      "sample_id": "white_box_overhead_eval_2_20260622_150932",
+      "task_instruction": "Grasp the white box.",
+      "target_name": "white_box",
+      "image_path": "results/so101_lab/vlm/scene_images/white_box_overhead_eval_2_20260622_150932.png"
+    },
+    {
+      "sample_id": "white_box_overhead_eval_1_20260622_150930",
+      "task_instruction": "Grasp the white box.",
+      "target_name": "white_box",
+      "image_path": "results/so101_lab/vlm/scene_images/white_box_overhead_eval_1_20260622_150930.png"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "set_id": "object_pregrasp_arm_only_reach_set_v1",
+  "status": "usable",
+  "task_type": "object_pregrasp_arm_only_reach",
+  "task_instruction": "Move the open gripper to a pre-grasp pose near the visible object without touching, grasping, or closing the gripper, then hold the final pose.",
+  "total_episodes": 3,
+  "adopted_usable_count": 3,
+  "object_present": true,
+  "object": {
+    "present": true,
+    "description": "visible object used as the pre-grasp target",
+    "placement_notes": "Object was placed near the intended pre-grasp target. The task is to move the open gripper near the object without touching, pushing, grasping, or closing the gripper."
+  },
+  "pre_grasp": {
+    "enabled": true,
+    "gripper_expected_state": "open",
+    "gripper_close_intended": false,
+    "grasp_intended": false,
+    "contact_intended": false,
+    "note": "Pre-grasp means the open gripper approaches a grasp-ready pose near the visible object, but does not close or intentionally touch the object."
+  },
+  "gripper": {
+    "intended_use": false,
+    "note": "This set is object-present, arm-only, and pre-grasp only. It is not a grasping dataset and not a gripper-control dataset. gripper.pos may appear in the LeRobot action schema, but it is not part of the task objective.",
+    "replay_arm_only": true,
+    "replay_excluded_action_keys": [
+      "gripper.pos"
+    ],
+    "replay_gripper_action_is_task_objective": false,
+    "replay_action_filter_requested": true,
+    "replay_action_filter_enforced": false,
+    "replay_action_filter_note": "Current wrapper uses lerobot-replay as a subprocess, so gripper.pos exclusion is recorded as metadata only and is not yet enforced during replay."
+  },
+  "camera": {
+    "setup": "overhead_only",
+    "wrist_hand_camera_used": false,
+    "note": "Current usable set was recorded with an overhead camera only. The setup is good enough to confirm reach and pre-grasp trajectory, but it is not enough to prove fine contact, fingertip distance, or grasp quality. Add a wrist or hand camera before collecting grasp datasets."
+  },
+  "episodes": [
+    {
+      "dataset_repo_id": "k-uryu/so101-object-pregrasp-arm-only-reach-20260618-154528",
+      "dataset_root": "results/lerobot_datasets/so101-object-pregrasp-arm-only-reach-20260618-154528",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-pregrasp-arm-only-reach-154528-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-pregrasp-arm-only-reach-154528-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "object_present": true
+      },
+      "note": "Adopted usable episode. Open gripper approaches a pre-grasp pose near the visible object without touching or closing."
+    },
+    {
+      "dataset_repo_id": "k-uryu/so101-object-pregrasp-arm-only-reach-20260618-155114",
+      "dataset_root": "results/lerobot_datasets/so101-object-pregrasp-arm-only-reach-20260618-155114",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-pregrasp-arm-only-reach-155114-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-pregrasp-arm-only-reach-155114-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "object_present": true
+      },
+      "note": "Adopted usable episode. Open gripper approaches a pre-grasp pose near the visible object without touching or closing."
+    },
+    {
+      "dataset_repo_id": "k-uryu/so101-object-pregrasp-arm-only-reach-20260618-155412",
+      "dataset_root": "results/lerobot_datasets/so101-object-pregrasp-arm-only-reach-20260618-155412",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-pregrasp-arm-only-reach-155412-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-pregrasp-arm-only-reach-155412-1",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "object_present": true
+      },
+      "note": "Adopted usable episode. Open gripper approaches a pre-grasp pose near the visible object without touching or closing."
+    }
+  ],
+  "collection_note": "This is the first object-present pre-grasp arm-only reach set. It preserves the arm-only replay path, records gripper.pos exclusion as metadata only, and separates pre-grasp from any later grasp or close-gripper dataset."
+}

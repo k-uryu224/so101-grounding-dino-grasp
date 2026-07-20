@@ -1,0 +1,378 @@
+{
+  "set_id": "object_target_grasp_v1_10demo_set",
+  "status": "usable",
+  "set_name": "object_target_grasp_v1_10demo_set",
+  "task_type": "object_target_grasp",
+  "task_instruction": "grasp the specified target object and lift it slightly",
+  "final_implementation_goal": "Public-pretrained, self-adapted, target-conditioned SO101 grasp policy",
+  "description": "Public-pretrained, self-adapted, target-conditioned SO101 grasp policy のための最初の self object_target_grasp demo set。target は pen と white_box の 2 種類で、全 10 本が target_lift_success です。",
+  "total_episodes": 10,
+  "adopted_usable_count": 10,
+  "included_runs": [
+    "replay-object-target-grasp-pen-163116-multicam-frac-safe-1",
+    "replay-object-target-grasp-eraser-172344-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-173056-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-173717-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-174124-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-174823-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-175304-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-175711-multicam-frac-safe-1",
+    "replay-object-target-grasp-white-box-180017-multicam-frac-safe-1",
+    "replay-object-target-grasp-pen-180549-multicam-frac-safe-1"
+  ],
+  "included_datasets": [
+    "k-uryu/so101-object-target-grasp-pen-trial-20260619-163116",
+    "k-uryu/so101-object-target-grasp-eraser-trial-20260619-172344",
+    "k-uryu/so101-object-target-grasp-white-box-trial-20260619-173056",
+    "k-uryu/so101-object-target-grasp-pen-trial-20260619-173717",
+    "k-uryu/so101-object-target-grasp-white-box-trial-20260619-174124",
+    "k-uryu/so101-object-target-grasp-pen-trial-20260619-174823",
+    "k-uryu/so101-object-target-grasp-white-box-trial-20260619-175304",
+    "k-uryu/so101-object-target-grasp-pen-trial-20260619-175711",
+    "k-uryu/so101-object-target-grasp-white-box-trial-20260619-180017",
+    "k-uryu/so101-object-target-grasp-pen-trial-20260619-180549"
+  ],
+  "target_labels": [
+    "pen",
+    "white_box"
+  ],
+  "target_balance": {
+    "pen": 5,
+    "white_box": 5
+  },
+  "visual_result_summary": "10 / 10 episodes are target_lift_success. pen 5 本、white_box 5 本で、multi-object scene かつ distractor ありの target-conditioned grasp demo set です。",
+  "camera_setup": {
+    "setup": "multi_camera",
+    "primary_camera_role": "wrist",
+    "secondary_camera_role": "overhead",
+    "note": "wrist と overhead の両方で artifact を保存し、legacy root の captures は primary camera である wrist の mirror として扱います。"
+  },
+  "primary_camera_role": "wrist",
+  "mid_replay_capture": {
+    "enabled": true,
+    "count": 5,
+    "timing": "fractional_replay_time",
+    "fractions": [
+      0.2,
+      0.4,
+      0.6,
+      0.78,
+      0.92
+    ],
+    "start_delay_s": 3.0,
+    "capture_interval_s": 0.5,
+    "max_candidates": 30,
+    "timeout_s": 40.0,
+    "roles": [
+      "wrist",
+      "overhead"
+    ]
+  },
+  "target_condition_metadata_required": true,
+  "quality_notes": [
+    "全 10 本が target_lift_success で、target と distractor の区別が summary / quality table で追跡できます。",
+    "fractional mid replay capture により、grasp / close / lift の evidence を残しています。",
+    "172344 の run id / dataset id は eraser を含みますが、実物 target は white_box として扱います。",
+    "174823 と 180017 は lift 成功後に gripper を開いたため、終端 release / drop として注記します。"
+  ],
+  "known_corrections": [
+    {
+      "run_id": "replay-object-target-grasp-eraser-172344-multicam-frac-safe-1",
+      "corrected_target_label": "white_box",
+      "corrected_distractor_labels_json": "[\"pen\"]",
+      "note": "dataset id には eraser が含まれますが、実際の target object は white_box / 白い箱として扱います。"
+    },
+    {
+      "run_id": "replay-object-target-grasp-pen-174823-multicam-frac-safe-1",
+      "note": "target を掴み、少し持ち上げることを確認。最後に gripper を開いて離したため、終端 release/drop として注記します。"
+    },
+    {
+      "run_id": "replay-object-target-grasp-white-box-180017-multicam-frac-safe-1",
+      "note": "target を掴み、少し持ち上げることを確認。最後に gripper を開いて離した場合は、終端 release/drop として注記します。"
+    }
+  ],
+  "intended_use": [
+    "ACT baseline preparation",
+    "self adaptation / finetuning data",
+    "target-conditioned grasp evaluation",
+    "public dataset pretraining と組み合わせる self data"
+  ],
+  "not_intended_use": [
+    "large-scale training by itself",
+    "VLA foundation model training by itself",
+    "final benchmark claim by itself"
+  ],
+  "episodes": [
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-163116",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-163116",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-pen-163116-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-pen-163116-multicam-frac-safe-1",
+      "target_label": "pen",
+      "distractor_labels_json": "[\"eraser\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の pen を掴み、少し持ち上げることを確認。distractor の eraser は掴んでいない。fractional mid replay capture により、grasp / lift の evidence が改善された。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の pen を掴み、少し持ち上げることを確認。distractor の eraser は掴んでいない。fractional mid replay capture により、grasp / lift の evidence が改善された。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-eraser-trial-20260619-172344",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-eraser-trial-20260619-172344",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-eraser-172344-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-eraser-172344-multicam-frac-safe-1",
+      "target_label": "white_box",
+      "distractor_labels_json": "[\"pen\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の白い箱を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。dataset id には eraser が含まれるが、実際の target object は white_box / 白い箱として扱う。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "dataset id には eraser が含まれるが、実際の target object は white_box / 白い箱として扱う。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-white-box-trial-20260619-173056",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-white-box-trial-20260619-173056",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-white-box-173056-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-white-box-173056-multicam-frac-safe-1",
+      "target_label": "white_box",
+      "distractor_labels_json": "[\"pen\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-173717",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-173717",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-pen-173717-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-pen-173717-multicam-frac-safe-1",
+      "target_label": "pen",
+      "distractor_labels_json": "[\"white_box\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の pen を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の pen を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-white-box-trial-20260619-174124",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-white-box-trial-20260619-174124",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-white-box-174124-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-white-box-174124-multicam-frac-safe-1",
+      "target_label": "white_box",
+      "distractor_labels_json": "[\"pen\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-174823",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-174823",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-pen-174823-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-pen-174823-multicam-frac-safe-1",
+      "target_label": "pen",
+      "distractor_labels_json": "[\"white_box\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。最後に gripper を開いて離したため、終端 release/drop として注記する。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target を掴み、少し持ち上げることを確認。最後に gripper を開いて離したため、終端 release/drop として注記する。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-white-box-trial-20260619-175304",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-white-box-trial-20260619-175304",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-white-box-175304-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-white-box-175304-multicam-frac-safe-1",
+      "target_label": "white_box",
+      "distractor_labels_json": "[\"pen\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-175711",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-175711",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-pen-175711-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-pen-175711-multicam-frac-safe-1",
+      "target_label": "pen",
+      "distractor_labels_json": "[\"white_box\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の pen を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の pen を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-white-box-trial-20260619-180017",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-white-box-trial-20260619-180017",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-white-box-180017-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-white-box-180017-multicam-frac-safe-1",
+      "target_label": "white_box",
+      "distractor_labels_json": "[\"pen\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の white_box を掴み、少し持ち上げることを確認。distractor の pen は掴んでいない。最後に gripper を開いて離した場合は、終端 release/drop として注記する。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の white_box を掴み、少し持ち上げることを確認。最後に gripper を開いて離した場合は、終端 release/drop として注記する。"
+    },
+    {
+      "baseline_id": "",
+      "status": "usable_demo",
+      "dataset_repo_id": "k-uryu/so101-object-target-grasp-pen-trial-20260619-180549",
+      "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-pen-trial-20260619-180549",
+      "episode": 0,
+      "wrapper_run_id": "replay-object-target-grasp-pen-180549-multicam-frac-safe-1",
+      "wrapper_output_dir": "results/so101_lab/so101_replay_episode/replay-object-target-grasp-pen-180549-multicam-frac-safe-1",
+      "target_label": "pen",
+      "distractor_labels_json": "[\"white_box\"]",
+      "target_condition_enabled": true,
+      "target_condition_type": "target_label",
+      "multi_object_scene": true,
+      "wrong_object_evaluation": true,
+      "visual_target_grasp_result": "target_lift_success",
+      "target_grasp_quality_note": "target の pen を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。",
+      "validation": {
+        "overall_status": "success",
+        "motion_verification_status": "passed",
+        "replay_return_code": 0,
+        "cleanup_success": true,
+        "camera_setup": "multi_camera",
+        "primary_camera_role": "wrist",
+        "visual_target_grasp_result": "target_lift_success"
+      },
+      "note": "target の pen を掴み、少し持ち上げることを確認。distractor の white_box は掴んでいない。"
+    }
+  ],
+  "collection_note": "これは public-pretrained / self-adapted / target-conditioned grasp policy のための最初の固定 self demo set です。target-conditioned grasp の evidence と annotation をそろえるために、fractional mid replay capture を使っています。大規模学習単体や最終 benchmark claim のためのデータではありません。"
+}

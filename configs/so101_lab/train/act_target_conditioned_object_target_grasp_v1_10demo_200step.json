@@ -1,0 +1,53 @@
+{
+  "config_name": "act_target_conditioned_object_target_grasp_v1_10demo_200step",
+  "task_type": "object_target_grasp",
+  "set_name": "object_target_grasp_v1_10demo_set",
+  "policy_type": "ACT",
+  "mode": "target_conditioned_train",
+  "is_full_training": false,
+  "source_dataset_repo_id": "k-uryu/so101-object-target-grasp-v1-10demo-merged",
+  "source_dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-merged",
+  "dataset_repo_id": "k-uryu/so101-object-target-grasp-v1-10demo-target-conditioned",
+  "dataset_root": "results/lerobot_datasets/so101-object-target-grasp-v1-10demo-target-conditioned",
+  "training_output_dir": "results/so101_lab/act_train/object_target_grasp_v1_10demo_target_conditioned_act_200step_run",
+  "policy_repo_id": "k-uryu/so101-act-object-target-grasp-v1-10demo-target-conditioned-200step",
+  "policy_input_features": {
+    "observation.state": {
+      "type": "STATE",
+      "shape": [
+        6
+      ]
+    },
+    "observation.environment_state": {
+      "type": "ENV",
+      "shape": [
+        6
+      ]
+    },
+    "observation.target_condition": {
+      "type": "ENV",
+      "shape": [
+        2
+      ]
+    }
+  },
+  "policy_output_features": {
+    "action": {
+      "type": "ACTION",
+      "shape": [
+        6
+      ]
+    }
+  },
+  "training": {
+    "steps": 200,
+    "batch_size": 8,
+    "save_freq": 100,
+    "eval_freq": 100,
+    "wandb": false,
+    "hub_push": false
+  },
+  "output_dir": "results/so101_lab/act_train/object_target_grasp_v1_10demo_target_conditioned_act_200step_run",
+  "command_candidate": "./.venv/bin/lerobot-train --dataset.repo_id=k-uryu/so101-object-target-grasp-v1-10demo-target-conditioned --dataset.root=results/lerobot_datasets/so101-object-target-grasp-v1-10demo-target-conditioned --policy.type=act --policy.repo_id=k-uryu/so101-act-object-target-grasp-v1-10demo-target-conditioned-200step --policy.push_to_hub=false --steps=200 --batch_size=8 --output_dir=results/so101_lab/act_train/object_target_grasp_v1_10demo_target_conditioned_act_200step_run --save_freq=100 --wandb.enable=false",
+  "note": "target_condition を policy input に追加した target-conditioned ACT training の最小設定です。既存 state-only checkpoint は変更しません。task text で eraser と書かれている episode も baseline metadata に合わせて pen / white_box label space に統一しています."
+}

@@ -1,0 +1,67 @@
+{
+  "baseline_id": "simple_arm_only_reach_135705",
+  "status": "accepted",
+  "task_type": "arm_only_reach",
+  "task_instruction": "Move the SO-ARM101 arm slowly toward a target position without using the gripper, then hold the final pose.",
+  "dataset": {
+    "repo_id": "k-uryu/so101-arm-only-reach-simple-20260618-135705",
+    "root": "results/lerobot_datasets/so101-arm-only-reach-simple-20260618-135705",
+    "episode": 0,
+    "fps": 30,
+    "total_episodes": 1
+  },
+  "wrapper_run": {
+    "run_id": "replay-simple-arm-only-reach-135705-1",
+    "output_dir": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1",
+    "summary_path": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/logs/summary.json"
+  },
+  "robot": {
+    "robot_type": "so101_follower",
+    "robot_id": "so101_follower",
+    "port": "/dev/tty.usbmodem5C4C1285061",
+    "calibration_status": "recalibrated_before_recording",
+    "disable_torque_on_disconnect": false,
+    "skip_motor_check": true
+  },
+  "teleop": {
+    "teleop_type": "so101_leader",
+    "teleop_id": "so101_leader",
+    "port": "/dev/tty.usbmodem5C4C1270081"
+  },
+  "object": {
+    "present": false,
+    "description": "",
+    "placement_notes": ""
+  },
+  "gripper": {
+    "intended_use": false,
+    "note": "This is an arm-only reach baseline. The dataset action schema may still contain gripper.pos, but gripper motion is not part of the task objective.",
+    "reference_open_value": 32.0,
+    "reference_closed_value": 25.0
+  },
+  "validation": {
+    "record_result": "success",
+    "standalone_replay_visual_check": "perfect",
+    "wrapper_replay_result": "success",
+    "wrapper_replay_return_code": 0,
+    "motion_verification_status": "passed",
+    "overall_status": "success",
+    "cleanup_success": true
+  },
+  "artifacts": {
+    "scene_before": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/captures/scene_before_run.png",
+    "scene_after": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/captures/scene_after_run.png",
+    "side_by_side": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/captures/00_replay_wrapper_side_by_side.png",
+    "diff": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/captures/00_replay_wrapper_diff.png",
+    "steps_csv": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/logs/steps.csv",
+    "summary_json": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/logs/summary.json",
+    "replay_stdout": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/replay/stdout.txt",
+    "replay_stderr": "results/so101_lab/so101_replay_episode/replay-simple-arm-only-reach-135705-1/replay/stderr.txt"
+  },
+  "operator_note": "Simple arm-only reach episode after recalibration. Standalone replay and SO101 Lab wrapper replay both matched the intended motion.",
+  "next_actions": [
+    "Use this episode as the first accepted baseline demonstration.",
+    "Add an arm-only action filter before using this data for gripper-sensitive experiments.",
+    "Do not treat this episode as a grasp or gripper-control demonstration."
+  ]
+}

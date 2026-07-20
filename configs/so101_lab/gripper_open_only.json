@@ -1,0 +1,79 @@
+{
+  "experiment_name": "so101_open_gripper_only",
+  "task_instruction": "Run a conservative SO101 open-gripper-only validation sequence.",
+  "output_root": "results/so101_lab",
+  "notes": "This template is for real-hardware gripper-only checks. Start with small gripper values, keep the workspace empty, and treat stop steps as connection/logging preflight rather than braking tests.",
+  "observation_settle_time_sec": 0.2,
+  "after_action_capture_delay_sec": 0.2,
+  "joint_motion_tolerance": 1.0,
+  "robot": {
+    "backend": "lerobot",
+    "enable_robot": true,
+    "robot_port": "/dev/cu.usbmodem5C4C1285061",
+    "robot_id": "so101_follower",
+    "robot_type": "so101_follower",
+    "speed": "low",
+    "max_relative_target": 2.0,
+    "calibrate_on_connect": false,
+    "robot_calibration_dir": "",
+    "gripper_open_value": 32.0,
+    "gripper_closed_value": 25.0
+  },
+  "camera": {
+    "enabled": true,
+    "backend": "opencv",
+    "camera_index": 0,
+    "camera_role": "overhead",
+    "camera_key": "",
+    "source_path": "",
+    "save_before_each_step": true,
+    "save_after_each_step": true,
+    "save_comparison_artifacts": true,
+    "motion_pixel_threshold": 3.0,
+    "require_motion_detection": true,
+    "auto_exposure": null,
+    "exposure": null,
+    "brightness": null,
+    "contrast": null,
+    "focus": null,
+    "auto_focus": null,
+    "white_balance_blue_u": null,
+    "warmup_frames": 12,
+    "capture_delay_sec": 0.05
+  },
+  "steps": [
+    {
+      "name": "preflight_stop",
+      "action": "stop",
+      "repeat": 1,
+      "settle_time_sec": 0.8,
+      "capture_before": null,
+      "capture_after": null,
+      "expect_motion": false,
+      "motion_threshold": null,
+      "notes": ""
+    },
+    {
+      "name": "open_gripper_check",
+      "action": "open_gripper",
+      "repeat": 1,
+      "settle_time_sec": 1.0,
+      "capture_before": null,
+      "capture_after": null,
+      "expect_motion": null,
+      "motion_threshold": 3.0,
+      "notes": "Start with a conservative opening value and verify only the gripper moves."
+    },
+    {
+      "name": "post_open_stop",
+      "action": "stop",
+      "repeat": 1,
+      "settle_time_sec": 0.8,
+      "capture_before": null,
+      "capture_after": null,
+      "expect_motion": false,
+      "motion_threshold": null,
+      "notes": ""
+    }
+  ]
+}

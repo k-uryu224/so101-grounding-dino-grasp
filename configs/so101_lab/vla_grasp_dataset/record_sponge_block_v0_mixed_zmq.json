@@ -1,0 +1,90 @@
+{
+  "config_name": "record_sponge_block_v0_mixed_zmq",
+  "task": "pick up the sponge block",
+  "dataset_root": "results/lerobot_datasets/so101-sponge-block-smolvla-grasp-mixed-zmq-v1",
+  "dataset_repo_id": "k-uryu/so101-sponge-block-smolvla-grasp-mixed-zmq-v1",
+  "fps": 10,
+  "max_episodes": 5,
+  "episode_time_s": 12,
+  "use_videos": true,
+  "dry_run": true,
+  "schema_check_only": true,
+  "manual_episode_start": false,
+  "robot": {
+    "type": "so101_follower",
+    "camera_mode": "mixed_zmq",
+    "port": "/dev/cu.usbmodem5C4C1285061",
+    "id": "so101_follower",
+    "skip_motor_check": true,
+    "disable_torque_on_disconnect": true,
+    "use_degrees": true,
+    "cameras": {
+      "side": {
+        "type": "zmq",
+        "source": "local_zmq",
+        "server_address": "127.0.0.1",
+        "port": 5561,
+        "camera_name": "side",
+        "width": 640,
+        "height": 480,
+        "fps": 10,
+        "warmup_s": 3.0,
+        "timeout_ms": 5000,
+        "local_capture": {
+          "index_or_path": 0,
+          "width": 640,
+          "height": 480,
+          "capture_fps": 30,
+          "publish_fps": 10,
+          "warmup_s": 5.0
+        }
+      },
+      "wrist": {
+        "type": "zmq",
+        "source": "local_zmq",
+        "server_address": "127.0.0.1",
+        "port": 5560,
+        "camera_name": "wrist",
+        "width": 640,
+        "height": 480,
+        "fps": 10,
+        "warmup_s": 3.0,
+        "timeout_ms": 5000,
+        "local_capture": {
+          "index_or_path": 1,
+          "width": 640,
+          "height": 480,
+          "capture_fps": 30,
+          "publish_fps": 10,
+          "warmup_s": 5.0
+        }
+      },
+      "overhead": {
+        "type": "zmq",
+        "source": "remote_zmq",
+        "server_address": "192.168.11.3",
+        "port": 5562,
+        "camera_name": "overhead",
+        "width": 640,
+        "height": 480,
+        "fps": 10,
+        "warmup_s": 3.0,
+        "timeout_ms": 5000
+      }
+    }
+  },
+  "teleop": {
+    "type": "so101_leader",
+    "port": "/dev/cu.usbmodem5C4C1270081",
+    "id": "so101_leader",
+    "use_degrees": true
+  },
+  "notes": [
+    "mixed_zmq mode keeps semantic camera keys wrist, side, and overhead during recording.",
+    "side is local USB index 0 published on main Mac loopback port 5561.",
+    "wrist is local USB index 1 published on main Mac loopback port 5560.",
+    "overhead is consumed from the remote Mac ZMQ server at 192.168.11.3:5562.",
+    "Use only local USB indices 0 and 1 on the main Mac. Never open camera index 3.",
+    "For later SmolVLA compatibility, map overhead -> camera1, side -> camera2, wrist -> camera3 in preprocessing or async inference rather than during recording."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": "v1_human_motor_delta",
+  "units": "motor_position_delta",
+  "description": "Human-defined SO101 primitive motor delta presets. Codex must not infer motion semantics.",
+  "presets": {
+    "move_left_small": {
+      "enabled": false,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "deltas": [
+        {
+          "motor": "shoulder_pan",
+          "delta": -10.0
+        }
+      ],
+      "human_note": "Set by human after calibration."
+    },
+    "move_right_small": {
+      "enabled": false,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "deltas": [
+        {
+          "motor": "shoulder_pan",
+          "delta": 10.0
+        }
+      ],
+      "human_note": "Set by human after calibration."
+    },
+    "move_forward_small": {
+      "enabled": false,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "deltas": [
+        {
+          "motor": "shoulder_lift",
+          "delta": -10.0
+        }
+      ],
+      "human_note": "Set by human after calibration."
+    },
+    "move_back_small": {
+      "enabled": false,
+      "repeat": 1,
+      "settle_s": 0.25,
+      "deltas": [
+        {
+          "motor": "shoulder_lift",
+          "delta": 10.0
+        }
+      ],
+      "human_note": "Set by human after calibration."
+    }
+  }
+}

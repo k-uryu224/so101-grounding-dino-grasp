@@ -55,6 +55,7 @@ from .helpers import (
     RemotePolicyConfig,
     TimedAction,
     TimedObservation,
+    adapt_processor_observation_schema,
     get_logger,
     observations_similar,
     raw_observation_to_observation,
@@ -84,6 +85,8 @@ class PolicyServer(services_pb2_grpc.AsyncInferenceServicer):
         self.policy_type = None
         self.lerobot_features = None
         self.actions_per_chunk = None
+        self.rename_map = {}
+        self.duplicate_image_map = {}
         self.policy = None
         self.preprocessor: PolicyProcessorPipeline[dict[str, Any], dict[str, Any]] | None = None
         self.postprocessor: PolicyProcessorPipeline[PolicyAction, PolicyAction] | None = None
@@ -145,6 +148,8 @@ class PolicyServer(services_pb2_grpc.AsyncInferenceServicer):
         self.policy_type = policy_specs.policy_type  # act, pi0, etc.
         self.lerobot_features = policy_specs.lerobot_features
         self.actions_per_chunk = policy_specs.actions_per_chunk
+        self.rename_map = policy_specs.rename_map
+        self.duplicate_image_map = policy_specs.duplicate_image_map
 
         policy_class = get_policy_class(self.policy_type)
 
@@ -162,6 +167,11 @@ class PolicyServer(services_pb2_grpc.AsyncInferenceServicer):
                 "rename_observations_processor": {"rename_map": policy_specs.rename_map},
             },
             postprocessor_overrides={"device_processor": device_override},
+        )
+        self.preprocessor = adapt_processor_observation_schema(
+            self.preprocessor,
+            policy_specs.rename_map,
+            policy_specs.duplicate_image_map,
         )
 
         end = time.perf_counter()
@@ -343,6 +353,8 @@ class PolicyServer(services_pb2_grpc.AsyncInferenceServicer):
             observation_t.get_observation(),
             self.lerobot_features,
             self.policy_image_features,
+            self.rename_map,
+            self.duplicate_image_map,
         )
         prepare_time = time.perf_counter() - start_prepare
 

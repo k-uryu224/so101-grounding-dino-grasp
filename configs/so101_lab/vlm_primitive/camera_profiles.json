@@ -1,0 +1,142 @@
+{
+  "default_multiview": {
+    "geometry_camera": "top",
+    "cameras": {
+      "top": {
+        "source_type": "opencv",
+        "camera_index": 2,
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": true,
+        "use_for_vlm_candidate_selection": true
+      },
+      "hand": {
+        "source_type": "opencv_or_stream",
+        "camera_index": 0,
+        "stream_url": null,
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      },
+      "side": {
+        "source_type": "opencv_or_stream",
+        "camera_index": 1,
+        "stream_url": null,
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      }
+    }
+  },
+  "default_multiview_vla_receiver": {
+    "geometry_camera": "top",
+    "cameras": {
+      "top": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5555,
+        "camera_name": "overhead",
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": true,
+        "use_for_vlm_candidate_selection": true
+      },
+      "hand": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5556,
+        "camera_name": "wrist",
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      },
+      "side": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5557,
+        "camera_name": "side",
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      }
+    }
+  },
+  "overhead_only_vla_receiver": {
+    "geometry_camera": "top",
+    "cameras": {
+      "top": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5562,
+        "camera_name": "overhead",
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": true,
+        "use_for_vlm_candidate_selection": true,
+        "role": "top",
+        "remote_role": "overhead"
+      },
+      "hand": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5556,
+        "camera_name": "wrist",
+        "enabled": false,
+        "save_frames": false,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      },
+      "side": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5557,
+        "camera_name": "side",
+        "enabled": false,
+        "save_frames": false,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      }
+    }
+  },
+  "overhead_remote_side_local": {
+    "geometry_camera": "top",
+    "cameras": {
+      "top": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5562,
+        "camera_name": "overhead",
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": true,
+        "use_for_vlm_candidate_selection": true,
+        "role": "top",
+        "remote_role": "overhead"
+      },
+      "hand": {
+        "source_type": "vla_receiver",
+        "server_address": "192.168.11.3",
+        "port": 5556,
+        "camera_name": "wrist",
+        "enabled": false,
+        "save_frames": false,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false
+      },
+      "side": {
+        "source_type": "opencv_or_stream",
+        "camera_index": 0,
+        "stream_url": null,
+        "enabled": true,
+        "save_frames": true,
+        "use_for_geometry": false,
+        "use_for_vlm_candidate_selection": false,
+        "role": "side"
+      }
+    }
+  }
+}
